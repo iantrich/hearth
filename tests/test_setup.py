@@ -89,6 +89,7 @@ async def test_actions_are_registered_once_for_all_entries(
         "export",
         "confirm_cutover",
         "google_sync",
+        "bluebubbles_backfill",
     }
 
     # Unloading one CRM leaves the actions available to the others.
@@ -126,7 +127,7 @@ async def test_manifest_declares_dependencies_and_requirements():
     manifest = json.loads((Path(integration.__file__).parent / "manifest.json").read_text())
     assert "single_config_entry" not in manifest
     assert manifest["dependencies"] == [
-        "application_credentials", "frontend", "http", "panel_custom", "websocket_api"
+        "application_credentials", "frontend", "http", "panel_custom", "webhook", "websocket_api"
     ]
     # Pillow comes with Home Assistant itself; hassfest refuses a custom integration that lists it.
     assert "requirements" not in manifest

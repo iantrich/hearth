@@ -3,7 +3,7 @@
   "name": "Hearth",
   "codeowners": ["@iantrich"],
   "config_flow": true,
-  "dependencies": ["application_credentials", "frontend", "http", "panel_custom", "websocket_api"],
+  "dependencies": ["application_credentials", "frontend", "http", "panel_custom", "webhook", "websocket_api"],
   "documentation": "https://github.com/iantrich/hearth",
   "integration_type": "service",
   "iot_class": "calculated",

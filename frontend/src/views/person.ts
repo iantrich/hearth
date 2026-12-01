@@ -1,7 +1,7 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { avatar } from "../components";
 import { photoTap } from "../forms/photoPicker";
-import { birthLine, formatMonthDayYear } from "../format";
+import { birthLine, formatMonthDayYear, textsLine } from "../format";
 import { icons } from "../icons";
 import { callUrl, emailUrl, mapsUrl, messageUrl, webUrl } from "../logic/contactActions";
 import { interactionsFor } from "../logic/interactionFeed";
@@ -152,6 +152,7 @@ export function personView(store: Store, id: string, sheet: "log" | null): View 
   const household = person.household_id ? (snapshot.households.find((h) => h.id === person.household_id) ?? null) : null;
   const occupation = [person.occupation, person.employer].filter(Boolean).join(" - ");
   const how = person.how_i_know_them?.trim();
+  const texts = textsLine(person.message_stats);
 
   return {
     title: null,
@@ -174,6 +175,7 @@ export function personView(store: Store, id: string, sheet: "log" | null): View 
         ${person.birthday
           ? html`<div class="muted" style="font-size:12.5px">${birthLine(person.birthday, person.birth_year_unknown, person.age)}</div>`
           : nothing}
+        ${texts ? html`<div class="muted" style="font-size:12px">${texts}</div>` : nothing}
         ${person.close_friend
           ? html`<div class="mono accent" style="font-size:10px;padding:4px 12px;border:1px dashed var(--thread);border-radius:999px;margin-top:4px">
               ◆ Close Friend rotation

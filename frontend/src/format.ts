@@ -1,3 +1,5 @@
+import type { MessageStats } from "./types";
+
 // Calendar days are "YYYY-MM-DD" strings. They are formatted as UTC midnights with a UTC
 // formatter, so the browser's own time zone can never shift the day shown.
 // Ages and day counts come from the snapshot; nothing here does date math.
@@ -43,4 +45,14 @@ export function initials(name: string): string {
 
 export function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
+}
+
+// "12 texts in 30 days · 140 in a year · last Oct 14", or null when there are none. The last
+// message is an instant, so it is shown in the browser's own time zone.
+const localMonthDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+export function textsLine(stats: MessageStats | undefined | null): string | null {
+  if (!stats || stats.messages_total === 0) return null;
+  const parts = [`${plural(stats.messages_30d, "text")} in 30 days`, `${stats.messages_365d} in a year`];
+  if (stats.last_message_at) parts.push(`last ${localMonthDay.format(new Date(stats.last_message_at))}`);
+  return parts.join(" · ");
 }

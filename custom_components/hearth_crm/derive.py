@@ -13,6 +13,7 @@ from datetime import UTC, date, datetime, tzinfo
 from typing import Any, Literal
 
 from .enums import ConnectionType, InteractionType, ReminderUnit
+from .messages import EMPTY_STATS
 from .models import CRMData, Interaction, Person, Reminder
 from .naming import household_name, relationship_label
 from .reminders import reminder_state
@@ -128,9 +129,18 @@ def _reminder_rows(reminders: list[Reminder], today: date, tz: tzinfo) -> list[d
 
 
 def build_snapshot(
-    data: CRMData, *, me_person_id: str | None, today: date, tz: tzinfo = UTC
+    data: CRMData,
+    *,
+    me_person_id: str | None,
+    today: date,
+    tz: tzinfo = UTC,
+    message_stats: dict[str, dict] | None = None,
 ) -> dict[str, Any]:
-    """The JSON-serializable payload every surface renders from."""
+    """The JSON-serializable payload every surface renders from.
+
+    ``message_stats`` maps a person id to their text message counts (``messages``); people
+    without any get zero counts.
+    """
     people_by_id = {p.id: p for p in data.people}
     members_by_household: dict[str, list[Person]] = defaultdict(list)
     for person in data.people:
@@ -172,6 +182,7 @@ def build_snapshot(
             if person.birthday and not person.birth_year_unknown
             else None
         )
+        row["message_stats"] = dict((message_stats or {}).get(person.id, EMPTY_STATS))
         household = names.get(person.household_id) if person.household_id else None
         row["household_name"] = household.name if household else None
         people.append(row)

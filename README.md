@@ -29,7 +29,7 @@ Removing the integration entry and adding it again for the same user picks up th
 
 ## Actions
 
-All four actions take a `config_entry_id` (a picker in the UI). `hearth_crm.google_sync` is described under [Google Contacts](#google-contacts). `import` and `confirm_cutover` need a logged-in user who is the CRM's owner or a Home Assistant administrator, so automations and scripts (which run with no user) are refused. `export` can also be run from automations and scripts.
+All five actions take a `config_entry_id` (a picker in the UI). `hearth_crm.google_sync` is described under [Google Contacts](#google-contacts), and `hearth_crm.bluebubbles_backfill` under [Text messages](#text-messages-bluebubbles). `import` and `confirm_cutover` need a logged-in user who is the CRM's owner or a Home Assistant administrator, so automations and scripts (which run with no user) are refused. `export` can also be run from automations and scripts.
 
 ## Bundles: import, export and cutover
 
@@ -225,6 +225,36 @@ Errors on a person (shown in the panel's sync health):
 
 - **"contact missing"**: the contact was deleted in Google. Hearth does not recreate it. In the panel, choose **Create a new contact** for that person and the next run creates a fresh one.
 - **"create uncertain"**: Hearth asked Google to create the contact but got no clear answer, so Google may already hold it. Before doing anything else, look in Google Contacts for a stray copy of that person and delete it if there is one. Then choose **Create a new contact** in the panel to try again.
+
+## Text messages (BlueBubbles)
+
+Hearth can receive your iMessages and texts from a [BlueBubbles](https://bluebubbles.app) server, so Claude can review them and log the conversations that were a real connection. BlueBubbles reads iMessage on a Mac, so the server always runs on a Mac (or a macOS virtual machine), even if you use the BlueBubbles app on Windows or Android. The Mac must be able to reach your Home Assistant.
+
+### Set it up
+
+1. In Home Assistant, go to **Settings > Devices & services > Hearth**, choose **Configure** on your CRM and switch on **Receive messages from BlueBubbles**. The form shows your CRM's webhook URL. Keep it private: anyone who has it can send messages to Hearth.
+2. In the BlueBubbles server, open **API & Webhooks**, add that URL and choose the **New Messages** event.
+3. To fetch past messages too, also enter the server's address and password in the same form, then run `hearth_crm.bluebubbles_backfill`.
+
+### What happens to a message
+
+- Hearth matches each message to people by phone number (the last ten digits) and email address. Group chats are matched person by person.
+- The message waits, with its text, in a review inbox. Claude reads the inbox (`hearth_crm__list_message_conversations`), logs the conversations that matter as **Message** interactions, skips the noise (an unanswered "anyone free tonight?" in a group, a lone tapback, codes and delivery notices) and marks everything it saw reviewed (`hearth_crm__mark_conversations_reviewed`). Logged Message interactions count toward the close-friend rotation like any other interaction.
+- Marking a conversation reviewed deletes its text. Text that is never reviewed is deleted 30 days after it arrived. Only who, when and how many are kept.
+- Each person gets text counts (the last 30 days, the last year and the last message), shown on their page in the panel and in `hearth_crm__get_person`. A one-to-one chat counts both ways; in a group chat, only the messages a person sent count for them. Reactions are never counted.
+- Messages are not CRM data: no bundle carries them, an import leaves them alone and they do not count as changes since an import.
+
+The review works best as a Claude scheduled task, for example every morning: "Review my new text messages in Hearth and log the conversations worth logging."
+
+### Backfill (`hearth_crm.bluebubbles_backfill`)
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `config_entry_id` | | The CRM to fill. |
+| `days` | `30` | How many days back to fetch (1-3650). |
+| `mark_reviewed` | `false` | Only count these messages: keep no text and leave them out of Claude's inbox. Use it for a long history you don't want Claude to log. |
+
+It returns `fetched`, `added` (messages Hearth didn't have yet) and `truncated` (true after 50,000 messages). The owner, an administrator, or an automation can run it.
 
 ## Where your data lives
 

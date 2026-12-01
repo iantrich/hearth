@@ -37,6 +37,10 @@ Hearth's use and transfer of information received from Google APIs adheres to th
 
 If you switch on Hearth's phone notifications, Hearth asks your Home Assistant to send them through the Home Assistant Companion app. The text can include a person's name, for a birthday their age, and for a reminder the note you wrote on it. Delivery to your phone is handled by Home Assistant's notification service, which may pass the text through Home Assistant Cloud and Apple's or Google's push services. Hearth itself sends nothing to the developer or to any other service.
 
+## Text messages (optional)
+
+If you connect a BlueBubbles server, it sends your iMessages and texts to your own Home Assistant, and Hearth stores them in your CRM's database for review. A message's text is deleted once its conversation has been reviewed, or 30 days after it arrived, whichever comes first; after that Hearth keeps only who sent it, when, and to which chat, to count messages per person. The messages are those of the people you text, so the same care applies as for anything else you record about them. Nothing is sent anywhere by Hearth; an AI assistant you connect can read the messages waiting for review (see below).
+
 ## Claude (optional)
 
 If you choose to connect an AI assistant such as Claude to your Home Assistant's MCP server, the assistant can read and edit your CRM through the tools Hearth exposes. What it can see is governed by your own Home Assistant setup and by the assistant's provider, whose privacy policy applies to that use. Hearth does not send your data to any assistant on its own.

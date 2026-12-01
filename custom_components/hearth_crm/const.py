@@ -45,3 +45,12 @@ GOOGLE_DEBOUNCE_SECONDS = 60
 GOOGLE_SWEEP_INTERVAL = timedelta(hours=1)
 # The change-log and change-notice source of the sync's own writes.
 SYNC_SOURCE = "sync"
+
+# BlueBubbles: text messages arrive by webhook (each CRM has its own secret webhook id) and
+# past ones by backfill through the BlueBubbles server's REST API. All of these live in the
+# entry's options except the webhook id, which is generated once and kept in its data.
+CONF_WEBHOOK_ID = "webhook_id"
+CONF_BB_ENABLED = "bluebubbles_enabled"
+CONF_BB_URL = "bluebubbles_url"
+CONF_BB_PASSWORD = "bluebubbles_password"
+CONF_BB_VERIFY_SSL = "bluebubbles_verify_ssl"

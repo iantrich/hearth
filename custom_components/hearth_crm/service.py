@@ -15,7 +15,7 @@ import threading
 import warnings
 from contextlib import contextmanager
 from collections.abc import Callable, Iterator
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import TYPE_CHECKING, Any, Literal
 from uuid import uuid4
 
@@ -33,6 +33,14 @@ from .db import (
 from .db_entities import EntityKind
 from . import reminders
 from .derive import build_snapshot, reminder_row
+from .messages import (
+    TEXT_RETENTION_DAYS,
+    IncomingMessage,
+    build_inbox,
+    count_windows,
+    parse_conversation_id,
+    person_message_stats,
+)
 from .google_payload import ERROR_CONTACT_MISSING, ERROR_CREATE_UNCERTAIN
 from .models import (
     ContactGroup,
@@ -221,12 +229,70 @@ class HearthService:
         self._write_lock = threading.Lock()
 
     def snapshot(self) -> dict:
+        data = self._repo.snapshot()
+        now = self._now()
         return build_snapshot(
-            self._repo.snapshot(),
+            data,
             me_person_id=self._repo.get_meta(META_ME_PERSON),
             today=self._today(),
-            tz=self._now().tzinfo,
+            tz=now.tzinfo,
+            message_stats=person_message_stats(
+                data.people, self._repo.message_counts(*count_windows(now))
+            ),
         )
+
+    # -- text messages --------------------------------------------------
+
+    def add_messages(self, messages: list[IncomingMessage], *, reviewed: bool = False) -> int:
+        """Keep received messages for review; returns how many were new.
+
+        ``reviewed`` keeps them for the counts only: no text, and never in the inbox.
+        """
+        return self._repo.add_messages(messages, self._now(), reviewed=reviewed)
+
+    def message_inbox(
+        self, *, limit: int, max_messages: int, include_unknown: bool
+    ) -> dict:
+        """Unreviewed conversations for Claude, oldest first (see ``messages.build_inbox``)."""
+        messages, chats = self._repo.unreviewed_messages()
+        return build_inbox(
+            messages,
+            chats,
+            self._repo.snapshot().people,
+            tz=self._now().tzinfo,
+            limit=limit,
+            max_messages=max_messages,
+            include_unknown=include_unknown,
+            me_person_id=self._repo.get_meta(META_ME_PERSON),
+        )
+
+    def mark_conversations_reviewed(self, conversation_ids: list[str]) -> dict:
+        """Mark each listed conversation's messages reviewed and drop their text.
+
+        Only messages up to the one the id was listed with are marked, so a message that
+        arrived after the listing stays in the inbox.
+        """
+        tz = self._now().tzinfo
+        ids: list[int] = []
+        for text in conversation_ids:
+            try:
+                chat_guid, day, through = parse_conversation_id(text)
+            except (TypeError, ValueError):
+                raise InvalidInput(
+                    "conversation_ids", f"{text!r} is not a conversation id from the inbox"
+                ) from None
+            ids.extend(
+                message_id
+                for message_id, sent_at in self._repo.unreviewed_in_chat(chat_guid, through)
+                if sent_at.astimezone(tz).date() == day
+            )
+        marked = self._repo.mark_messages_reviewed(sorted(set(ids)), self._now())
+        return {"messages_marked": marked}
+
+    def expire_message_text(self) -> int:
+        """Drop the text of messages that arrived more than ``TEXT_RETENTION_DAYS`` ago."""
+        now = self._now()
+        return self._repo.expire_message_text(now - timedelta(days=TEXT_RETENTION_DAYS), now)
 
     def reminder_row(self, reminder_id: str) -> dict:
         """The snapshot row of one saved reminder (state and local strings included)."""

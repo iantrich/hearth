@@ -19,18 +19,30 @@ from homeassistant.config_entries import (
     SOURCE_RECONFIGURE,
     ConfigEntry,
     ConfigFlowResult,
+    OptionsFlow,
 )
+from homeassistant.core import callback
 from homeassistant.helpers import config_entry_oauth2_flow
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 
+from .bluebubbles import webhook_url
 from .const import (
+    CONF_BB_ENABLED,
+    CONF_BB_PASSWORD,
+    CONF_BB_URL,
+    CONF_BB_VERIFY_SSL,
     CONF_GOOGLE_ACCOUNT_ID,
+    CONF_WEBHOOK_ID,
     CONF_OWNER_USER_ID,
     DOMAIN,
     GOOGLE_SCOPE,
@@ -61,6 +73,12 @@ class HearthConfigFlow(config_entry_oauth2_flow.AbstractOAuth2FlowHandler, domai
 
     DOMAIN = DOMAIN
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        """BlueBubbles settings."""
+        return HearthOptionsFlow()
 
     @property
     def logger(self) -> logging.Logger:
@@ -200,3 +218,45 @@ class HearthConfigFlow(config_entry_oauth2_flow.AbstractOAuth2FlowHandler, domai
             return None
         account_id = body.get("sub") if isinstance(body, dict) else None
         return account_id if isinstance(account_id, str) and account_id else None
+
+
+class HearthOptionsFlow(OptionsFlow):
+    """Receive text messages from a BlueBubbles server, and where to backfill them from."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        entry = self.config_entry
+        if user_input is not None:
+            options = {**entry.options, **user_input}
+            if not user_input.get(CONF_BB_PASSWORD):
+                options[CONF_BB_PASSWORD] = entry.options.get(CONF_BB_PASSWORD, "")  # kept
+            options[CONF_BB_URL] = (options.get(CONF_BB_URL) or "").strip()
+            return self.async_create_entry(data=options)
+        current = entry.options
+        schema = probatio.Schema(
+            {
+                probatio.Required(
+                    CONF_BB_ENABLED, default=bool(current.get(CONF_BB_ENABLED))
+                ): BooleanSelector(),
+                probatio.Optional(
+                    CONF_BB_URL,
+                    description={"suggested_value": current.get(CONF_BB_URL, "")},
+                ): TextSelector(TextSelectorConfig(type=TextSelectorType.URL)),
+                # Never shown back; left empty, the stored password is kept.
+                probatio.Optional(CONF_BB_PASSWORD): TextSelector(
+                    TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                ),
+                probatio.Required(
+                    CONF_BB_VERIFY_SSL, default=bool(current.get(CONF_BB_VERIFY_SSL, True))
+                ): BooleanSelector(),
+            }
+        )
+        webhook_id = entry.data.get(CONF_WEBHOOK_ID)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=schema,
+            description_placeholders={
+                "webhook_url": webhook_url(self.hass, webhook_id) if webhook_id else "(reload Hearth first)"
+            },
+        )

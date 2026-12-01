@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { birthLine, formatLongDate, formatMonthDay, formatMonthDayYear, initials, plural, untilLabel } from "../src/format";
+import { birthLine, formatLongDate, formatMonthDay, formatMonthDayYear, initials, plural, textsLine, untilLabel } from "../src/format";
 
 describe("format", () => {
   it("formats calendar days without the browser's zone moving them", () => {
@@ -21,5 +21,16 @@ describe("format", () => {
     expect(initials("  Riley  Jane Marlow ")).toBe("RJ");
     expect(plural(1, "member")).toBe("1 member");
     expect(plural(2, "person", "people")).toBe("2 people");
+  });
+
+  it("sums up text messages, or nothing when there are none", () => {
+    expect(textsLine(undefined)).toBeNull();
+    expect(textsLine({ last_message_at: null, messages_30d: 0, messages_365d: 0, messages_total: 0 })).toBeNull();
+    expect(textsLine({ last_message_at: null, messages_30d: 1, messages_365d: 9, messages_total: 20 })).toBe(
+      "1 text in 30 days · 9 in a year",
+    );
+    expect(
+      textsLine({ last_message_at: "2026-10-14T12:00:00+00:00", messages_30d: 3, messages_365d: 9, messages_total: 9 }),
+    ).toMatch(/^3 texts in 30 days · 9 in a year · last Oct 1[45]$/);
   });
 });

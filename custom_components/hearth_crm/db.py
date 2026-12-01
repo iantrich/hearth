@@ -34,6 +34,7 @@ from .db_entities import (
     reminder_from_row,
     update_entity,
 )
+from .messages import ChatInfo, HandleCounts, IncomingMessage, StoredMessage
 from .models import CRMData
 from .serialize import to_dict
 
@@ -198,6 +199,35 @@ CREATE INDEX IF NOT EXISTS idx_relationship_a ON relationship(person_a_id);
 CREATE INDEX IF NOT EXISTS idx_relationship_b ON relationship(person_b_id);
 CREATE INDEX IF NOT EXISTS idx_interaction_person_person ON interaction_person(person_id);
 CREATE INDEX IF NOT EXISTS idx_reminder_person ON reminder(person_id);
+
+-- Text messages (BlueBubbles). Not CRM data: no bundle carries them, an import leaves them
+-- alone and the change log never records them. ``text`` is cleared once reviewed.
+CREATE TABLE IF NOT EXISTS message (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    guid TEXT NOT NULL UNIQUE,
+    chat_guid TEXT NOT NULL,
+    sender TEXT,
+    is_from_me INTEGER NOT NULL,
+    counterpart TEXT,
+    sent_at TEXT NOT NULL,
+    text TEXT,
+    attachments INTEGER NOT NULL DEFAULT 0,
+    is_reaction INTEGER NOT NULL DEFAULT 0,
+    received_at TEXT NOT NULL,
+    reviewed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS message_chat (
+    guid TEXT PRIMARY KEY,
+    name TEXT,
+    is_group INTEGER NOT NULL,
+    participants TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_message_unreviewed ON message(reviewed_at, chat_guid);
+CREATE INDEX IF NOT EXISTS idx_message_counterpart ON message(counterpart, sent_at);
+CREATE INDEX IF NOT EXISTS idx_message_received ON message(received_at);
 """
 
 # Child tables first so deletes never trip foreign keys.
@@ -756,6 +786,127 @@ class CRMRepository:
             )
             for r in rows
         ]
+
+    # -- messages -------------------------------------------------------
+    # Message writes take the write gate (so a backup still sees a quiet database) but are
+    # never written to the change log: they are not CRM data, so they do not count as changes
+    # since an import.
+
+    def add_messages(
+        self, messages: list[IncomingMessage], now: datetime, *, reviewed: bool = False
+    ) -> int:
+        """Store new messages and their chats; returns how many were new (by guid).
+
+        ``reviewed`` stores them already reviewed, without their text.
+        """
+        if not messages:
+            return 0
+        stamp = now.astimezone(UTC).isoformat()
+        added = 0
+        with self._write_txn():
+            conn = self._conn
+            for chat in {m.chat.guid: m.chat for m in messages}.values():
+                self._save_chat(chat, stamp)
+            for m in messages:
+                cursor = conn.execute(
+                    "INSERT OR IGNORE INTO message (guid, chat_guid, sender, is_from_me,"
+                    " counterpart, sent_at, text, attachments, is_reaction, received_at,"
+                    " reviewed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        m.guid, m.chat.guid, m.sender, int(m.is_from_me), m.counterpart,
+                        m.sent_at.astimezone(UTC).isoformat(), None if reviewed else m.text,
+                        m.attachments, int(m.is_reaction), stamp, stamp if reviewed else None,
+                    ),
+                )
+                added += cursor.rowcount
+        return added
+
+    def _save_chat(self, chat: ChatInfo, stamp: str) -> None:
+        """Keep the chat's name, and every participant ever seen (a webhook may list none)."""
+        row = self._conn.execute(
+            "SELECT name, participants FROM message_chat WHERE guid = ?", (chat.guid,)
+        ).fetchone()
+        known = json.loads(row[1]) if row else []
+        participants = list(dict.fromkeys([*chat.participants, *known]))
+        name = chat.name if chat.name is not None else (row[0] if row else None)
+        self._conn.execute(
+            "INSERT OR REPLACE INTO message_chat (guid, name, is_group, participants, updated_at)"
+            " VALUES (?, ?, ?, ?, ?)",
+            (chat.guid, name, int(chat.is_group), json.dumps(participants), stamp),
+        )
+
+    def unreviewed_messages(self) -> tuple[list[StoredMessage], dict[str, ChatInfo]]:
+        """Every message not yet reviewed, with the chats they belong to."""
+        with self._conn_lock:
+            rows = self._conn.execute(
+                "SELECT id, guid, chat_guid, sender, is_from_me, sent_at, text, attachments,"
+                " is_reaction FROM message WHERE reviewed_at IS NULL ORDER BY sent_at, id"
+            ).fetchall()
+            chat_rows = self._conn.execute(
+                "SELECT guid, name, is_group, participants FROM message_chat WHERE guid IN"
+                " (SELECT DISTINCT chat_guid FROM message WHERE reviewed_at IS NULL)"
+            ).fetchall()
+        messages = [
+            StoredMessage(
+                id=r[0], guid=r[1], chat_guid=r[2], sender=r[3], is_from_me=bool(r[4]),
+                sent_at=parse_dt(r[5]), text=r[6], attachments=r[7], is_reaction=bool(r[8]),
+            )
+            for r in rows
+        ]
+        chats = {
+            r[0]: ChatInfo(r[0], r[1], bool(r[2]), tuple(json.loads(r[3]))) for r in chat_rows
+        }
+        return messages, chats
+
+    def unreviewed_in_chat(self, chat_guid: str, through_id: int) -> list[tuple[int, datetime]]:
+        """``(id, sent_at)`` of the chat's unreviewed messages up to ``through_id``."""
+        with self._conn_lock:
+            rows = self._conn.execute(
+                "SELECT id, sent_at FROM message WHERE chat_guid = ? AND id <= ?"
+                " AND reviewed_at IS NULL",
+                (chat_guid, through_id),
+            ).fetchall()
+        return [(r[0], parse_dt(r[1])) for r in rows]
+
+    def mark_messages_reviewed(self, ids: list[int], now: datetime) -> int:
+        """Mark messages reviewed and drop their text; returns how many changed."""
+        if not ids:
+            return 0
+        stamp = now.astimezone(UTC).isoformat()
+        changed = 0
+        with self._write_txn():
+            for start in range(0, len(ids), 500):
+                chunk = ids[start : start + 500]
+                marks = ", ".join("?" * len(chunk))
+                changed += self._conn.execute(
+                    f"UPDATE message SET reviewed_at = ?, text = NULL"
+                    f" WHERE reviewed_at IS NULL AND id IN ({marks})",
+                    (stamp, *chunk),
+                ).rowcount
+        return changed
+
+    def expire_message_text(self, received_before: datetime, now: datetime) -> int:
+        """Drop the text of messages that arrived before the cutoff, reviewed or not."""
+        with self._write_txn():
+            return self._conn.execute(
+                "UPDATE message SET text = NULL, reviewed_at = COALESCE(reviewed_at, ?)"
+                " WHERE received_at < ? AND (text IS NOT NULL OR reviewed_at IS NULL)",
+                (now.astimezone(UTC).isoformat(), received_before.astimezone(UTC).isoformat()),
+            ).rowcount
+
+    def message_counts(self, since_30: datetime, since_365: datetime) -> dict[str, HandleCounts]:
+        """Per counted handle: the last message and how many (reactions excluded)."""
+        with self._conn_lock:
+            rows = self._conn.execute(
+                "SELECT counterpart, MAX(sent_at), SUM(sent_at >= ?), SUM(sent_at >= ?), COUNT(*)"
+                " FROM message WHERE counterpart IS NOT NULL AND is_reaction = 0"
+                " GROUP BY counterpart",
+                (since_30.astimezone(UTC).isoformat(), since_365.astimezone(UTC).isoformat()),
+            ).fetchall()
+        return {
+            r[0]: HandleCounts(parse_dt(r[1]) if r[1] else None, r[2] or 0, r[3] or 0, r[4])
+            for r in rows
+        }
 
     # -- backup ---------------------------------------------------------
 
