@@ -76,6 +76,7 @@ class InteractionType(_Parsable):
     LIFE_EVENT = "Life Event"
     HEALTH = "Health"
     MILESTONE = "Milestone"
+    MESSAGE = "Message"
     OTHER = "Other"
 
 

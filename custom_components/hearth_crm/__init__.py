@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import secrets
 import sqlite3
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -18,7 +19,8 @@ from homeassistant.util import dt as dt_util
 
 from . import llm_api
 from .actions import async_register_actions
-from .const import CONF_OWNER_USER_ID, DATA_DIR, DB_FILE, DOMAIN, PHOTOS_DIR
+from .bluebubbles import BlueBubblesRuntime
+from .const import CONF_OWNER_USER_ID, CONF_WEBHOOK_ID, DATA_DIR, DB_FILE, DOMAIN, PHOTOS_DIR
 from .db import CRMRepository, open_database
 from .google_link import GoogleLink
 from .google_runtime import GoogleRuntime
@@ -46,6 +48,7 @@ class HearthRuntime:
     google: GoogleLink  # always present; not connected until the owner links Google
     google_sync: GoogleRuntime = field(init=False)  # set right after the runtime is built
     notifications: NotificationRuntime = field(init=False)  # likewise
+    bluebubbles: BlueBubblesRuntime = field(init=False)  # likewise
 
 
 type HearthConfigEntry = ConfigEntry[HearthRuntime]
@@ -94,10 +97,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: HearthConfigEntry) -> bo
     )
     runtime.google_sync = GoogleRuntime(hass, entry, runtime)
     runtime.notifications = NotificationRuntime(hass, entry, runtime)
+    if not entry.data.get(CONF_WEBHOOK_ID):
+        # The secret the BlueBubbles server posts to; generated once and kept.
+        hass.config_entries.async_update_entry(
+            entry, data={**entry.data, CONF_WEBHOOK_ID: secrets.token_hex(32)}
+        )
+    runtime.bluebubbles = BlueBubblesRuntime(hass, entry, runtime)
     entry.runtime_data = runtime
 
     async def _close_on_stop(event: Event) -> None:
         try:
+            await runtime.bluebubbles.stop()
             await runtime.notifications.stop()
             await runtime.google_sync.stop()  # before the database closes under a run
             await hass.async_add_executor_job(repo.close)
@@ -109,6 +119,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: HearthConfigEntry) -> bo
     entry.async_on_unload(hass.bus.async_listen(EVENT_HOMEASSISTANT_STOP, _close_on_stop))
     runtime.google_sync.start()
     await runtime.notifications.async_start()
+    await runtime.bluebubbles.async_start()
+    loaded_options = dict(entry.options)
+
+    async def _options_updated(hass: HomeAssistant, entry: HearthConfigEntry) -> None:
+        """Reload when the options (BlueBubbles) change, so the webhook follows them.
+
+        Data updates (a Google token refresh) also call this; they do not reload.
+        """
+        if dict(entry.options) != loaded_options:
+            await hass.config_entries.async_reload(entry.entry_id)
+
+    entry.async_on_unload(entry.add_update_listener(_options_updated))
     return True
 
 
@@ -119,6 +141,7 @@ def _is_direct_child(path: Path, root: Path) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: HearthConfigEntry) -> bool:
     """Stop the Google sync, then close the database."""
+    await entry.runtime_data.bluebubbles.stop()
     await entry.runtime_data.notifications.stop()
     await entry.runtime_data.google_sync.stop()
     await hass.async_add_executor_job(entry.runtime_data.repo.close)

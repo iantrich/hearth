@@ -58,9 +58,19 @@ export interface Person {
   photo_url: string | null;
   // derived
   contact_status: ContactStatusInfo;
+  // Absent from a snapshot saved by an older Hearth.
+  message_stats?: MessageStats;
   days_until_birthday: number | null;
   age: number | null;
   household_name: string | null;
+}
+
+// Text messages from BlueBubbles: 1:1 messages both ways plus their group messages.
+export interface MessageStats {
+  last_message_at: string | null; // ISO instant
+  messages_30d: number;
+  messages_365d: number;
+  messages_total: number;
 }
 
 export interface Household {

@@ -85,6 +85,43 @@
           "description": "Only report who would be created, updated or skipped. Nothing is sent to Google and nothing is written."
         }
       }
+    },
+    "bluebubbles_backfill": {
+      "name": "Backfill BlueBubbles messages",
+      "description": "Fetch past messages from the BlueBubbles server set in Hearth's options. New ones wait in the review inbox for Claude, unless mark reviewed is set. Messages Hearth already has are skipped.",
+      "fields": {
+        "config_entry_id": {
+          "name": "CRM",
+          "description": "The Hearth CRM to act on."
+        },
+        "days": {
+          "name": "Days",
+          "description": "How many days back to fetch (1-3650)."
+        },
+        "mark_reviewed": {
+          "name": "Mark reviewed",
+          "description": "Only count these messages: keep no text and leave them out of Claude's review inbox."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BlueBubbles text messages",
+        "description": "Hearth can receive your iMessages and texts from a BlueBubbles server, so Claude can review them and log the conversations that matter. In the BlueBubbles server, open API & Webhooks, add this webhook URL and choose the New Messages event:\n\n{webhook_url}\n\nKeep the URL private: anyone who has it can send messages to Hearth. The server address and password are only needed to backfill past messages.",
+        "data": {
+          "bluebubbles_enabled": "Receive messages from BlueBubbles",
+          "bluebubbles_url": "BlueBubbles server address",
+          "bluebubbles_password": "BlueBubbles server password",
+          "bluebubbles_verify_ssl": "Verify the server's SSL certificate"
+        },
+        "data_description": {
+          "bluebubbles_url": "For backfilling past messages, e.g. http://192.168.1.20:1234.",
+          "bluebubbles_password": "Leave empty to keep the stored password.",
+          "bluebubbles_verify_ssl": "Turn off only for a server with a self-signed certificate."
+        }
+      }
     }
   }
 }

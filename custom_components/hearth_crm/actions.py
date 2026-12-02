@@ -1,4 +1,4 @@
-"""The import, export, cutover and Google sync actions."""
+"""The import, export, cutover, Google sync and BlueBubbles backfill actions."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.util import dt as dt_util
 
 from .access import async_check_owner_or_admin, entry_by_id
+from .bluebubbles import MAX_BACKFILL_DAYS, BackfillFailed
 from .bundle import BundleError, read_bundle, write_bundle
 from .const import (
     DOMAIN,
@@ -39,6 +40,9 @@ SERVICE_IMPORT = "import"
 SERVICE_EXPORT = "export"
 SERVICE_CUTOVER = "confirm_cutover"
 SERVICE_GOOGLE_SYNC = "google_sync"
+SERVICE_BACKFILL = "bluebubbles_backfill"
+ATTR_DAYS = "days"
+ATTR_MARK_REVIEWED = "mark_reviewed"
 ATTR_CONFIG_ENTRY_ID = "config_entry_id"
 ATTR_PATH = "path"
 ATTR_REPLACE_EXISTING = "replace_existing"
@@ -55,6 +59,15 @@ IMPORT_SCHEMA = ENTRY_SCHEMA.extend(
 
 GOOGLE_SYNC_SCHEMA = ENTRY_SCHEMA.extend(
     {probatio.Optional(ATTR_DRY_RUN, default=False): cv.boolean}
+)
+
+BACKFILL_SCHEMA = ENTRY_SCHEMA.extend(
+    {
+        probatio.Optional(ATTR_DAYS, default=30): probatio.All(
+            probatio.Coerce(int), probatio.Range(min=1, max=MAX_BACKFILL_DAYS)
+        ),
+        probatio.Optional(ATTR_MARK_REVIEWED, default=False): cv.boolean,
+    }
 )
 
 
@@ -107,6 +120,26 @@ def async_register_actions(hass: HomeAssistant) -> None:
             raise HomeAssistantError(str(err)) from None
         return report_to_dict(report)
 
+    async def bluebubbles_backfill(call: ServiceCall) -> dict:
+        entry = entry_by_id(hass, call.data[ATTR_CONFIG_ENTRY_ID])
+        # Automations may run it (it only adds messages); a signed-in user must own the CRM.
+        if call.context.user_id is not None:
+            await async_check_owner_or_admin(hass, entry, call.context.user_id)
+        try:
+            return await entry.runtime_data.bluebubbles.backfill(
+                call.data[ATTR_DAYS], mark_reviewed=call.data[ATTR_MARK_REVIEWED]
+            )
+        except BackfillFailed as err:
+            raise HomeAssistantError(str(err)) from None
+        except BackupInProgress:
+            raise HomeAssistantError(
+                "Home Assistant is making a backup; run the backfill again in a minute."
+            ) from None
+
+    hass.services.async_register(
+        DOMAIN, SERVICE_BACKFILL, bluebubbles_backfill, schema=BACKFILL_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
     hass.services.async_register(
         DOMAIN, SERVICE_IMPORT, import_bundle, schema=IMPORT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,

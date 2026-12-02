@@ -3,7 +3,7 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ae = globalThis, mt = Ae.ShadowRoot && (Ae.ShadyCSS === void 0 || Ae.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, fn = Symbol(), It = /* @__PURE__ */ new WeakMap();
+const Se = globalThis, mt = Se.ShadowRoot && (Se.ShadyCSS === void 0 || Se.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, fn = Symbol(), It = /* @__PURE__ */ new WeakMap();
 let fi = class {
   constructor(e, n, i) {
     if (this._$cssResult$ = !0, i !== fn) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -25,7 +25,7 @@ let fi = class {
 const mn = (t) => new fi(typeof t == "string" ? t : t + "", void 0, fn), mi = (t, e) => {
   if (mt) t.adoptedStyleSheets = e.map((n) => n instanceof CSSStyleSheet ? n : n.styleSheet);
   else for (const n of e) {
-    const i = document.createElement("style"), s = Ae.litNonce;
+    const i = document.createElement("style"), s = Se.litNonce;
     s !== void 0 && i.setAttribute("nonce", s), i.textContent = n.cssText, t.appendChild(i);
   }
 }, Dt = mt ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((e) => {
@@ -38,7 +38,7 @@ const mn = (t) => new fi(typeof t == "string" ? t : t + "", void 0, fn), mi = (t
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: gi, defineProperty: vi, getOwnPropertyDescriptor: yi, getOwnPropertyNames: bi, getOwnPropertySymbols: $i, getPrototypeOf: _i } = Object, Ie = globalThis, Ot = Ie.trustedTypes, wi = Ot ? Ot.emptyScript : "", xi = Ie.reactiveElementPolyfillSupport, se = (t, e) => t, Re = { toAttribute(t, e) {
+const { is: gi, defineProperty: vi, getOwnPropertyDescriptor: yi, getOwnPropertyNames: bi, getOwnPropertySymbols: $i, getPrototypeOf: _i } = Object, De = globalThis, Ot = De.trustedTypes, wi = Ot ? Ot.emptyScript : "", xi = De.reactiveElementPolyfillSupport, se = (t, e) => t, Ne = { toAttribute(t, e) {
   switch (e) {
     case Boolean:
       t = t ? wi : null;
@@ -66,8 +66,8 @@ const { is: gi, defineProperty: vi, getOwnPropertyDescriptor: yi, getOwnProperty
       }
   }
   return n;
-} }, gt = (t, e) => !gi(t, e), Ht = { attribute: !0, type: String, converter: Re, reflect: !1, useDefault: !1, hasChanged: gt };
-Symbol.metadata ??= Symbol("metadata"), Ie.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+} }, gt = (t, e) => !gi(t, e), Ht = { attribute: !0, type: String, converter: Ne, reflect: !1, useDefault: !1, hasChanged: gt };
+Symbol.metadata ??= Symbol("metadata"), De.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let Y = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
@@ -165,14 +165,14 @@ let Y = class extends HTMLElement {
   _$ET(e, n) {
     const i = this.constructor.elementProperties.get(e), s = this.constructor._$Eu(e, i);
     if (s !== void 0 && i.reflect === !0) {
-      const a = (i.converter?.toAttribute !== void 0 ? i.converter : Re).toAttribute(n, i.type);
+      const a = (i.converter?.toAttribute !== void 0 ? i.converter : Ne).toAttribute(n, i.type);
       this._$Em = e, a == null ? this.removeAttribute(s) : this.setAttribute(s, a), this._$Em = null;
     }
   }
   _$AK(e, n) {
     const i = this.constructor, s = i._$Eh.get(e);
     if (s !== void 0 && this._$Em !== s) {
-      const a = i.getPropertyOptions(s), r = typeof a.converter == "function" ? { fromAttribute: a.converter } : a.converter?.fromAttribute !== void 0 ? a.converter : Re;
+      const a = i.getPropertyOptions(s), r = typeof a.converter == "function" ? { fromAttribute: a.converter } : a.converter?.fromAttribute !== void 0 ? a.converter : Ne;
       this._$Em = s;
       const l = r.fromAttribute(n, a.type);
       this[s] = l ?? this._$Ej?.get(s) ?? l, this._$Em = null;
@@ -249,13 +249,13 @@ let Y = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-Y.elementStyles = [], Y.shadowRootOptions = { mode: "open" }, Y[se("elementProperties")] = /* @__PURE__ */ new Map(), Y[se("finalized")] = /* @__PURE__ */ new Map(), xi?.({ ReactiveElement: Y }), (Ie.reactiveElementVersions ??= []).push("2.1.2");
+Y.elementStyles = [], Y.shadowRootOptions = { mode: "open" }, Y[se("elementProperties")] = /* @__PURE__ */ new Map(), Y[se("finalized")] = /* @__PURE__ */ new Map(), xi?.({ ReactiveElement: Y }), (De.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const vt = globalThis, Ut = (t) => t, Ne = vt.trustedTypes, Lt = Ne ? Ne.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, gn = "$lit$", H = `lit$${Math.random().toFixed(9).slice(2)}$`, vn = "?" + H, ki = `<${vn}>`, j = document, le = () => j.createComment(""), ce = (t) => t === null || typeof t != "object" && typeof t != "function", yt = Array.isArray, Ci = (t) => yt(t) || typeof t?.[Symbol.iterator] == "function", je = `[ 	
+const vt = globalThis, Ut = (t) => t, Me = vt.trustedTypes, Lt = Me ? Me.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, gn = "$lit$", H = `lit$${Math.random().toFixed(9).slice(2)}$`, vn = "?" + H, ki = `<${vn}>`, j = document, le = () => j.createComment(""), ce = (t) => t === null || typeof t != "object" && typeof t != "function", yt = Array.isArray, Ci = (t) => yt(t) || typeof t?.[Symbol.iterator] == "function", je = `[ 	
 \f\r]`, ne = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, zt = /-->/g, Gt = />/g, F = RegExp(`>|${je}(?:([^\\s"'>=/]+)(${je}*=${je}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), Ft = /'/g, Bt = /"/g, yn = /^(?:script|style|textarea|title)$/i, bn = (t) => (e, ...n) => ({ _$litType$: t, strings: e, values: n }), o = bn(1), x = bn(2), I = Symbol.for("lit-noChange"), h = Symbol.for("lit-nothing"), jt = /* @__PURE__ */ new WeakMap(), B = j.createTreeWalker(j, 129);
 function $n(t, e) {
@@ -288,12 +288,12 @@ class de {
       if (s.nodeType === 1) {
         if (s.hasAttributes()) for (const p of s.getAttributeNames()) if (p.endsWith(gn)) {
           const v = u[r++], m = s.getAttribute(p).split(H), g = /([.?@])?(.*)/.exec(v);
-          c.push({ type: 1, index: a, name: g[2], strings: m, ctor: g[1] === "." ? Si : g[1] === "?" ? Ti : g[1] === "@" ? Ri : De }), s.removeAttribute(p);
+          c.push({ type: 1, index: a, name: g[2], strings: m, ctor: g[1] === "." ? Ei : g[1] === "?" ? Ti : g[1] === "@" ? Ri : Oe }), s.removeAttribute(p);
         } else p.startsWith(H) && (c.push({ type: 6, index: a }), s.removeAttribute(p));
         if (yn.test(s.tagName)) {
           const p = s.textContent.split(H), v = p.length - 1;
           if (v > 0) {
-            s.textContent = Ne ? Ne.emptyScript : "";
+            s.textContent = Me ? Me.emptyScript : "";
             for (let m = 0; m < v; m++) s.append(p[m], le()), B.nextNode(), c.push({ type: 2, index: ++a });
             s.append(p[v], le());
           }
@@ -317,7 +317,7 @@ function J(t, e, n = t, i) {
   const a = ce(e) ? void 0 : e._$litDirective$;
   return s?.constructor !== a && (s?._$AO?.(!1), a === void 0 ? s = void 0 : (s = new a(t), s._$AT(t, n, i)), i !== void 0 ? (n._$Co ??= [])[i] = s : n._$Cl = s), s !== void 0 && (e = J(t, s._$AS(t, e.values), s, i)), e;
 }
-class Ei {
+class Si {
   constructor(e, n) {
     this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = n;
   }
@@ -379,7 +379,7 @@ class he {
     const { values: n, _$litType$: i } = e, s = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = de.createElement($n(i.h, i.h[0]), this.options)), i);
     if (this._$AH?._$AD === s) this._$AH.p(n);
     else {
-      const a = new Ei(s, this), r = a.u(this.options);
+      const a = new Si(s, this), r = a.u(this.options);
       a.p(n), this.T(r), this._$AH = a;
     }
   }
@@ -404,7 +404,7 @@ class he {
     this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
   }
 }
-class De {
+class Oe {
   get tagName() {
     return this.element.tagName;
   }
@@ -429,7 +429,7 @@ class De {
     e === h ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class Si extends De {
+class Ei extends Oe {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -437,7 +437,7 @@ class Si extends De {
     this.element[this.name] = e === h ? void 0 : e;
   }
 }
-class Ti extends De {
+class Ti extends Oe {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -445,7 +445,7 @@ class Ti extends De {
     this.element.toggleAttribute(this.name, !!e && e !== h);
   }
 }
-class Ri extends De {
+class Ri extends Oe {
   constructor(e, n, i, s, a) {
     super(e, n, i, s, a), this.type = 5;
   }
@@ -517,7 +517,7 @@ Ii?.({ LitElement: ae });
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Di = { attribute: !0, type: String, converter: Re, reflect: !1, hasChanged: gt }, Oi = (t = Di, e, n) => {
+const Di = { attribute: !0, type: String, converter: Ne, reflect: !1, hasChanged: gt }, Oi = (t = Di, e, n) => {
   const { kind: i, metadata: s } = n;
   let a = globalThis.litPropertyMetadata.get(s);
   if (a === void 0 && globalThis.litPropertyMetadata.set(s, a = /* @__PURE__ */ new Map()), i === "setter" && ((t = Object.create(t)).wrapped = !0), a.set(n.name, t), i === "accessor") {
@@ -555,20 +555,20 @@ function Hi(t) {
 function Ui(t) {
   return t && typeof t == "object" ? t : null;
 }
-class S extends Error {
+class E extends Error {
   constructor(e, n, i, s = []) {
     super(n), this.code = e, this.field = i, this.problems = s, this.name = "HearthError";
   }
 }
 const Li = /^([A-Za-z_][\w.]*): /;
 function Vt(t) {
-  if (t instanceof S) return t;
+  if (t instanceof E) return t;
   const e = t ?? {}, n = typeof e.message == "string" ? e.message : String(t);
   if (typeof e.code == "string" && e.code) {
     const i = e.code === "invalid" ? Li.exec(n)?.[1] : void 0;
-    return new S(e.code, n, i);
+    return new E(e.code, n, i);
   }
-  return typeof e.code == "number" ? new S("offline", n) : t instanceof Error ? new S("unknown_error", n) : new S("offline", n);
+  return typeof e.code == "number" ? new E("offline", n) : t instanceof Error ? new E("unknown_error", n) : new E("offline", n);
 }
 class zi {
   /** `auth` is read when an upload starts, because Home Assistant swaps it when the token refreshes. */
@@ -676,7 +676,7 @@ class zi {
    */
   async importBundle(e, n) {
     const i = this.auth();
-    if (!i) throw new S("unknown_error", "Not signed in to Home Assistant.");
+    if (!i) throw new E("unknown_error", "Not signed in to Home Assistant.");
     const s = new FormData();
     s.append("file", e, e.name), s.append("replace_existing", n ? "true" : "false");
     let a;
@@ -687,7 +687,7 @@ class zi {
         body: s
       });
     } catch (l) {
-      throw new S("offline", l instanceof Error ? l.message : String(l));
+      throw new E("offline", l instanceof Error ? l.message : String(l));
     }
     if (a.ok) return await a.json();
     let r = null;
@@ -697,9 +697,9 @@ class zi {
     }
     if (typeof r?.reason == "string") {
       const l = Array.isArray(r.problems) ? r.problems.filter((c) => typeof c == "string") : [];
-      throw new S(r.reason, typeof r.message == "string" ? r.message : r.reason, void 0, l);
+      throw new E(r.reason, typeof r.message == "string" ? r.message : r.reason, void 0, l);
     }
-    throw new S("import_failed", "Import failed unexpectedly; see the Home Assistant log.");
+    throw new E("import_failed", "Import failed unexpectedly; see the Home Assistant log.");
   }
 }
 const _ = "/hearth";
@@ -862,10 +862,10 @@ const Ki = _n(class extends wn {
 function $t(t) {
   return /* @__PURE__ */ new Date(`${t}T00:00:00Z`);
 }
-const Yi = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), Wi = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), Ji = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }), Me = (t) => Yi.format($t(t)), Xi = (t) => Wi.format($t(t)), kn = (t) => Ji.format($t(t));
+const Yi = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), Wi = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), Ji = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }), Pe = (t) => Yi.format($t(t)), Xi = (t) => Wi.format($t(t)), kn = (t) => Ji.format($t(t));
 function Zi(t, e, n) {
-  if (e) return Me(t);
-  const i = `${Me(t)}, ${t.slice(0, 4)}`;
+  if (e) return Pe(t);
+  const i = `${Pe(t)}, ${t.slice(0, 4)}`;
   return n === null ? i : `${i} - ${n}`;
 }
 function Qi(t) {
@@ -874,33 +874,39 @@ function Qi(t) {
 function es(t) {
   return t.trim().split(/\s+/).slice(0, 2).map((e) => e.charAt(0)).join("").toUpperCase();
 }
-function Oe(t, e, n = `${e}s`) {
+function pe(t, e, n = `${e}s`) {
   return `${t} ${t === 1 ? e : n}`;
 }
-const E = (t) => x`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t}</svg>`, ve = (t) => x`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${t}</svg>`, w = {
-  home: E(x`<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>`),
-  search: E(x`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`),
-  mic: ve(x`<path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/>`),
-  bell: E(x`<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>`),
-  plusCircle: E(x`<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>`),
-  plus: E(x`<path d="M12 5v14M5 12h14"/>`),
-  star: E(x`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`),
-  starFill: ve(x`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`),
-  phone: E(x`<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>`),
-  message: E(x`<path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12z"/>`),
-  envelope: E(x`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`),
-  mapPin: E(x`<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>`),
-  globe: E(x`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>`),
-  linkedIn: ve(x`<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>`),
-  facebook: ve(x`<path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1v2.4H8v3.3h2.6V22H14V11.8h2.6l.4-3.3z"/>`),
-  instagram: E(x`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>`),
-  pencil: E(x`<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`),
-  trash: E(x`<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>`),
-  back: E(x`<path d="m15 18-6-6 6-6"/>`),
-  refresh: E(x`<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>`),
-  gear: E(x`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>`),
-  menu: E(x`<path d="M4 6h16M4 12h16M4 18h16"/>`),
-  close: E(x`<path d="M6 6l12 12M18 6 6 18"/>`)
+const ts = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+function ns(t) {
+  if (!t || t.messages_total === 0) return null;
+  const e = [`${pe(t.messages_30d, "text")} in 30 days`, `${t.messages_365d} in a year`];
+  return t.last_message_at && e.push(`last ${ts.format(new Date(t.last_message_at))}`), e.join(" · ");
+}
+const S = (t) => x`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t}</svg>`, ye = (t) => x`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${t}</svg>`, w = {
+  home: S(x`<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>`),
+  search: S(x`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`),
+  mic: ye(x`<path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/>`),
+  bell: S(x`<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>`),
+  plusCircle: S(x`<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>`),
+  plus: S(x`<path d="M12 5v14M5 12h14"/>`),
+  star: S(x`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`),
+  starFill: ye(x`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`),
+  phone: S(x`<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>`),
+  message: S(x`<path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12z"/>`),
+  envelope: S(x`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`),
+  mapPin: S(x`<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>`),
+  globe: S(x`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>`),
+  linkedIn: ye(x`<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>`),
+  facebook: ye(x`<path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1v2.4H8v3.3h2.6V22H14V11.8h2.6l.4-3.3z"/>`),
+  instagram: S(x`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>`),
+  pencil: S(x`<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`),
+  trash: S(x`<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>`),
+  back: S(x`<path d="m15 18-6-6 6-6"/>`),
+  refresh: S(x`<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>`),
+  gear: S(x`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>`),
+  menu: S(x`<path d="M4 6h16M4 12h16M4 18h16"/>`),
+  close: S(x`<path d="M6 6l12 12M18 6 6 18"/>`)
 };
 function C(t, e, n = 42) {
   const i = Math.round(n * 15 / 42);
@@ -912,7 +918,7 @@ function C(t, e, n = 42) {
   ) : h}
   </span>`;
 }
-function ts(t, e = 42, n = 3) {
+function is(t, e = 42, n = 3) {
   const i = t.slice(0, n), s = t.length - i.length, a = Math.round(e / 3);
   return o`<span class="stack" aria-hidden="true">
     ${i.map(
@@ -938,7 +944,7 @@ function tt(t, e) {
     <span class="meta ${n.urgency === "overdue" ? "danger" : ""}">${s}</span>
   </a>`;
 }
-function ns(t) {
+function ss(t) {
   return t.href ? o`<a
       class="icon-btn ${t.className ?? ""}"
       href=${t.href}
@@ -957,7 +963,7 @@ function ns(t) {
     ${t.icon}
   </button>`;
 }
-const is = (t) => o`<div class="label list-label">${t}</div>`;
+const as = (t) => o`<div class="label list-label">${t}</div>`;
 /**
  * @license
  * Copyright 2020 Google LLC
@@ -981,7 +987,7 @@ const k = _n(class extends wn {
     } else if (t.type === q.ATTRIBUTE && n.getAttribute(i) === e + "") return I;
     return xn(t), e;
   }
-}), ss = () => ({
+}), rs = () => ({
   name: "",
   phone: "",
   email: "",
@@ -989,16 +995,16 @@ const k = _n(class extends wn {
   has_birthday: !1,
   birthday: "",
   birth_year_unknown: !1
-}), as = { name: 200, phone: 50, email: 500, how_i_know_them: 2e3 }, Ve = (t) => t.trim() || null, Kt = "add-person";
-function rs(t) {
-  const e = t.drafts.open(Kt, f.add(), ss), n = (r) => t.drafts.patch(Kt, r), i = e.name.trim() !== "" && (!e.has_birthday || e.birthday !== ""), s = (r, l, c = "text", d = "off") => o`<label class="field">
+}), os = { name: 200, phone: 50, email: 500, how_i_know_them: 2e3 }, Ve = (t) => t.trim() || null, Kt = "add-person";
+function ls(t) {
+  const e = t.drafts.open(Kt, f.add(), rs), n = (r) => t.drafts.patch(Kt, r), i = e.name.trim() !== "" && (!e.has_birthday || e.birthday !== ""), s = (r, l, c = "text", d = "off") => o`<label class="field">
       <span>${l}</span>
       <input
         id=${`add-${r.replace(/_/g, "-")}`}
         class="input"
         type=${c}
         autocomplete=${d}
-        maxlength=${as[r]}
+        maxlength=${os[r]}
         .value=${k(e[r])}
         @input=${(u) => n({ [r]: u.target.value })}
       />
@@ -1042,9 +1048,9 @@ function rs(t) {
     </div>`
   };
 }
-const os = new Intl.Collator("en", { numeric: !0, sensitivity: "base" });
+const cs = new Intl.Collator("en", { numeric: !0, sensitivity: "base" });
 function L(t, e) {
-  return os.compare(t, e);
+  return cs.compare(t, e);
 }
 function nt(t, e) {
   return L(t.name, e.name);
@@ -1069,27 +1075,27 @@ function Cn(t, e) {
     (n) => n.days_until_birthday !== null && (e === void 0 || n.days_until_birthday <= e)
   ).sort((n, i) => n.days_until_birthday - i.days_until_birthday || L(n.name, i.name));
 }
-const ls = /^(\d{4})-(\d{2})-(\d{2})$/, cs = 864e5;
-function ds(t) {
-  const e = ls.exec(t);
+const ds = /^(\d{4})-(\d{2})-(\d{2})$/, hs = 864e5;
+function us(t) {
+  const e = ds.exec(t);
   if (!e) throw new Error(`Not a calendar day: ${t}`);
   return Date.UTC(Number(e[1]), Number(e[2]) - 1, Number(e[3]));
 }
-function hs(t, e) {
-  return new Date(ds(t) + e * cs).toISOString().slice(0, 10);
+function ps(t, e) {
+  return new Date(us(t) + e * hs).toISOString().slice(0, 10);
 }
-const us = 6;
-function ps(t) {
-  return t.filter((e) => e.favorite).slice(0, us);
+const fs = 6;
+function ms(t) {
+  return t.filter((e) => e.favorite).slice(0, fs);
 }
 function An(t, e, n) {
   const i = new Set(e.map((a) => a.id)), { since: s } = n;
-  return t.filter((a) => (s === void 0 || a.date >= s) && a.person_ids.some((r) => i.has(r))).sort(En).slice(0, n.limit);
+  return t.filter((a) => (s === void 0 || a.date >= s) && a.person_ids.some((r) => i.has(r))).sort(Sn).slice(0, n.limit);
 }
-function fs(t, e) {
-  return t.filter((n) => n.person_ids.includes(e)).sort(En);
+function gs(t, e) {
+  return t.filter((n) => n.person_ids.includes(e)).sort(Sn);
 }
-function En(t, e) {
+function Sn(t, e) {
   return t.date === e.date ? 0 : t.date > e.date ? -1 : 1;
 }
 function Ue(t, e) {
@@ -1100,7 +1106,7 @@ function Ue(t, e) {
     return s ? [s] : [];
   });
 }
-function ms(t) {
+function vs(t) {
   const e = (s) => He(s.name) || s.name, [n, i] = t;
   return n ? i ? t.length === 2 ? `${e(n)} & ${e(i)}` : `${e(n)} and ${t.length - 1} others` : n.name : "";
 }
@@ -1111,15 +1117,15 @@ function $(t) {
 function G(t) {
   return { title: null, back: !0, actions: [], body: o`<div class="empty">This ${t} no longer exists.</div>` };
 }
-const pe = {
+const fe = {
   title: null,
   back: !0,
   actions: [],
   body: o`<div class="center"><div><div class="spinner"></div></div></div>`
 };
-function Sn(t, e) {
-  const n = e.length === 1 ? e[0] : void 0, i = o`${ts(e)}<span class="name" style="flex:1;min-width:0"
-      >${ms(e)}</span
+function En(t, e) {
+  const n = e.length === 1 ? e[0] : void 0, i = o`${is(e)}<span class="name" style="flex:1;min-width:0"
+      >${vs(e)}</span
     >`;
   return o`<div class="row" style="flex-direction:column;align-items:stretch;gap:2px">
     <a
@@ -1129,11 +1135,11 @@ function Sn(t, e) {
     >
     <a href=${f.interaction(t.id)} style="display:flex;gap:12px">
       <span class="sub" style="flex:1">${t.summary}</span>
-      <span class="meta">${Me(t.date)}</span>
+      <span class="meta">${Pe(t.date)}</span>
     </a>
   </div>`;
 }
-function gs(t) {
+function ys(t) {
   return o`<a class="row" href=${f.person(t.id)}>
     ${C(t.name, t.photo_url)}
     <span class="main">
@@ -1142,8 +1148,8 @@ function gs(t) {
     </span>
   </a>`;
 }
-function vs(t) {
-  const { people: e, interactions: n, today: i } = $(t), s = ps(e), a = Cn(e, 30).slice(0, 3), r = An(n, e, { since: hs(i, -30), limit: 10 });
+function bs(t) {
+  const { people: e, interactions: n, today: i } = $(t), s = ms(e), a = Cn(e, 30).slice(0, 3), r = An(n, e, { since: ps(i, -30), limit: 10 });
   return {
     title: "Hearth",
     back: !1,
@@ -1163,7 +1169,7 @@ function vs(t) {
       <div class="section">
         <div class="section-head"><h2>Upcoming</h2><a href=${f.birthdays()}>See all</a></div>
         <div class="list">
-          ${a.length ? a.map(gs) : o`<div class="empty">No birthdays in the next 30 days.</div>`}
+          ${a.length ? a.map(ys) : o`<div class="empty">No birthdays in the next 30 days.</div>`}
         </div>
       </div>
 
@@ -1171,13 +1177,13 @@ function vs(t) {
         <!-- "See more", not "See all": that list caps at 25. -->
         <div class="section-head"><h2>Recent</h2><a href=${f.interactions()}>See more</a></div>
         <div class="list">
-          ${r.length ? r.map((l) => Sn(l, Ue(l, e))) : o`<div class="empty">Nothing logged in the last 30 days.</div>`}
+          ${r.length ? r.map((l) => En(l, Ue(l, e))) : o`<div class="empty">Nothing logged in the last 30 days.</div>`}
         </div>
       </div>
     </div>`
   };
 }
-function ys(t) {
+function $s(t) {
   const e = Cn($(t).people);
   return {
     title: "Birthdays",
@@ -1195,14 +1201,14 @@ function ys(t) {
     </div>`
   };
 }
-function bs(t) {
+function _s(t) {
   const { people: e, interactions: n } = $(t), i = An(n, e, { limit: 25 });
   return {
     title: "Recent",
     back: !0,
     actions: [],
     body: o`<div class="page list">
-      ${i.length ? i.map((s) => Sn(s, Ue(s, e))) : o`<div class="empty">No interactions yet.</div>`}
+      ${i.length ? i.map((s) => En(s, Ue(s, e))) : o`<div class="empty">No interactions yet.</div>`}
     </div>`
   };
 }
@@ -1231,7 +1237,7 @@ function Tn(t, e) {
   const i = `${n}: `;
   return t.message.startsWith(i) ? t.message.slice(i.length) : t.message;
 }
-const Q = (t) => `field-${t.replace(/_/g, "-")}`, fe = (t, e) => {
+const Q = (t) => `field-${t.replace(/_/g, "-")}`, me = (t, e) => {
   const n = t.get(e);
   return typeof n == "string" ? n : "";
 }, wt = (t) => t.target.value;
@@ -1252,7 +1258,7 @@ function N(t, e, n, i = {}) {
       placeholder=${i.placeholder ?? ""}
       ?required=${i.required ?? !1}
       aria-invalid=${t.error(e) ? "true" : "false"}
-      .value=${k(fe(t, e))}
+      .value=${k(me(t, e))}
       @input=${(s) => t.set(e, wt(s))}
     />
     ${ee(t, e)}
@@ -1267,13 +1273,13 @@ function X(t, e, n, i) {
       class="input"
       maxlength=${i}
       aria-invalid=${t.error(e) ? "true" : "false"}
-      .value=${k(fe(t, e))}
+      .value=${k(me(t, e))}
       @input=${(s) => t.set(e, s.target.value)}
     ></textarea>
     ${ee(t, e)}
   </label>`;
 }
-function ye(t, e, n) {
+function be(t, e, n) {
   return o`<label class="field">
     <span>${n}</span>
     <input
@@ -1287,7 +1293,7 @@ function ye(t, e, n) {
       maxlength="500"
       placeholder="https://"
       aria-invalid=${t.error(e) ? "true" : "false"}
-      .value=${k(fe(t, e))}
+      .value=${k(me(t, e))}
       @input=${(i) => t.set(e, wt(i))}
     />
     ${ee(t, e)}
@@ -1296,8 +1302,8 @@ function ye(t, e, n) {
 function it(t, e, n) {
   return N(t, e, n, { maxlength: 1e3 });
 }
-function $s(t, e, n, i) {
-  const s = fe(t, e);
+function ws(t, e, n, i) {
+  const s = me(t, e);
   return o`<label class="field">
       <span>${n}</span>
       <input
@@ -1330,7 +1336,7 @@ function st(t, e, n) {
     ${ee(t, e)}`;
 }
 function xt(t, e, n, i) {
-  const s = fe(t, e);
+  const s = me(t, e);
   return o`<label class="field">
     <span>${n}</span>
     <select
@@ -1379,18 +1385,18 @@ const Nn = [
   "Extended Family",
   "In-Law",
   "Other"
-], _s = new Map(Nn.map((t, e) => [t, e]));
+], xs = new Map(Nn.map((t, e) => [t, e]));
 function Wt(t) {
-  return (t === null ? void 0 : _s.get(t)) ?? Nn.length;
+  return (t === null ? void 0 : xs.get(t)) ?? Nn.length;
 }
-function ws(t) {
+function ks(t) {
   return [...t].sort((e, n) => {
     const i = Wt(e.connectionType) - Wt(n.connectionType);
     return i !== 0 ? i : Rn(e.person, n.person);
   });
 }
 const re = { parent: 0, unplaced: 1, child: 2 };
-function xs(t, e) {
+function Cs(t, e) {
   const n = new Set(t), i = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Set(), a = (l, c) => {
     c === "Parent" ? i.add(l) : c === "Child" && s.add(l);
   };
@@ -1402,7 +1408,7 @@ function xs(t, e) {
   return r;
 }
 function kt(t, e, n, i) {
-  const s = xs(e, n);
+  const s = Cs(e, n);
   return [...t].sort((a, r) => {
     const l = i(a), c = i(r), d = s.get(l.id) ?? re.unplaced, u = s.get(c.id) ?? re.unplaced;
     return d !== u ? d - u : Rn(l, c);
@@ -1411,10 +1417,10 @@ function kt(t, e, n, i) {
 function Le(t, e) {
   return t.person_a_id === t.person_b_id ? null : t.person_a_id === e ? { otherId: t.person_b_id, type: t.type } : t.person_b_id === e ? { otherId: t.person_a_id, type: t.inverse_type } : null;
 }
-function ks(t) {
+function As(t) {
   return t.householdMembers.length === 0 && t.others.length === 0 && t.groups.length === 0;
 }
-function Cs(t, e) {
+function Ss(t, e) {
   const { people: n, households: i, groups: s, relationships: a, excludedId: r } = e, l = /* @__PURE__ */ new Map();
   for (const b of n) l.has(b.id) || l.set(b.id, b);
   const c = /* @__PURE__ */ new Map(), d = [];
@@ -1432,7 +1438,7 @@ function Cs(t, e) {
     const y = u(b);
     y && m.push(y);
   }
-  const g = kt(m, v?.member_ids ?? [], a, (b) => b.person), A = ws(
+  const g = kt(m, v?.member_ids ?? [], a, (b) => b.person), A = ks(
     d.filter((b) => !p.has(b)).map(u).filter((b) => b !== null)
   );
   return {
@@ -1461,15 +1467,15 @@ function Ct(t, e, n) {
   }
   return { direct: a, connected: c.sort((u, p) => nt(u.person, p.person)) };
 }
-const As = 8, Es = 200;
-function me(t, e) {
+const Es = 8, Ts = 200;
+function ge(t, e) {
   const { people: n, relationships: i } = $(t), s = `picker:${e.id}`, a = t.drafts.open(s, e.path, () => ({ query: "" })).query, r = e.selected ?? [], l = /* @__PURE__ */ new Set([...e.exclude ?? [], ...r]), c = r.map((g) => n.find((A) => A.id === g)).filter((g) => !!g), d = a.trim(), u = [];
   if (d) {
     const g = Ct(d, n, i);
     for (const A of g.direct) u.push({ person: A });
     for (const A of g.connected) u.push(A);
   }
-  const p = u.filter((g) => !l.has(g.person.id)).slice(0, As), v = (g) => {
+  const p = u.filter((g) => !l.has(g.person.id)).slice(0, Es), v = (g) => {
     t.drafts.patch(s, { query: "" }), e.onPick(g);
   }, m = () => {
     t.drafts.patch(s, { query: "" }), e.onCreate?.(d);
@@ -1517,7 +1523,7 @@ function me(t, e) {
   ) : o`<div class="empty">No one matches “${d}”.</div>`}
           ${e.onCreate ? o`<button
                 class="row picker-create"
-                ?disabled=${(e.disabled ?? !1) || d.length > Es}
+                ?disabled=${(e.disabled ?? !1) || d.length > Ts}
                 @click=${m}
               >
                 <span class="main"><div class="name accent">Create “${d}”</div></span>
@@ -1525,7 +1531,7 @@ function me(t, e) {
         </div>` : h}
   </div>`;
 }
-const Ss = "08:00", Ts = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const Rs = "08:00", Ns = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function ze(t) {
   const [e, n, i] = t.split("-").map(Number);
   return [e, n, i];
@@ -1541,7 +1547,7 @@ function qe(t, e) {
   const [n, i, s] = ze(t), a = n * 12 + (i - 1) + e, r = Math.floor(a / 12), l = a % 12 + 1, c = new Date(Date.UTC(r, l, 0)).getUTCDate();
   return Mn(r, l, Math.min(s, c));
 }
-function Rs(t, e) {
+function Ms(t, e) {
   let n;
   switch (t) {
     case "someday":
@@ -1564,23 +1570,23 @@ function Rs(t, e) {
       n = qe(e, 12);
       break;
   }
-  return `${n}T${Ss}`;
+  return `${n}T${Rs}`;
 }
 function At(t, e) {
   return t === 1 ? `Every ${e}` : `Every ${t} ${e}s`;
 }
 function Xt(t) {
   const [, e, n] = ze(t);
-  return `${Ts[e - 1]} ${n}`;
+  return `${Ns[e - 1]} ${n}`;
 }
-function Ns(t) {
+function Ps(t) {
   const [e, n] = t.split(":").map(Number);
   return `${e % 12 || 12}:${String(n).padStart(2, "0")} ${e < 12 ? "AM" : "PM"}`;
 }
 function Pn(t, e) {
-  return t.due_date ? t.state === "overdue" ? `Overdue · ${Xt(t.due_date)}` : t.state === "due_today" || t.due_date === e ? t.due_time ? `Today ${Ns(t.due_time)}` : "Today" : Xt(t.due_date) : "Someday";
+  return t.due_date ? t.state === "overdue" ? `Overdue · ${Xt(t.due_date)}` : t.state === "due_today" || t.due_date === e ? t.due_time ? `Today ${Ps(t.due_time)}` : "Today" : Xt(t.due_date) : "Someday";
 }
-function Ms(t) {
+function Is(t) {
   const e = t.filter((s) => s.state !== "done"), n = (s) => `${s.due_date ?? ""}T${s.due_time ?? ""}`, i = (s, a) => n(s).localeCompare(n(a));
   return {
     due: e.filter((s) => s.state === "overdue" || s.state === "due_today").sort(i),
@@ -1588,7 +1594,7 @@ function Ms(t) {
     someday: e.filter((s) => s.state === "someday")
   };
 }
-const Et = "08:00", Ps = 2e4, at = 999, Is = [
+const St = "08:00", Ds = 2e4, at = 999, Os = [
   { pick: "tomorrow", label: "Tomorrow" },
   { pick: "next_week", label: "Next week" },
   { pick: "month", label: "In a month" },
@@ -1596,16 +1602,16 @@ const Et = "08:00", Ps = 2e4, at = 999, Is = [
   { pick: "year", label: "In a year" },
   { pick: "someday", label: "Someday" },
   { pick: "custom", label: "Custom" }
-], Ds = { day: "Days", week: "Weeks", month: "Months", year: "Years" };
+], Hs = { day: "Days", week: "Weeks", month: "Months", year: "Years" };
 function In() {
-  return { note: "", pick: null, date: "", time: Et, repeat_every: "1", repeat_unit: "" };
+  return { note: "", pick: null, date: "", time: St, repeat_every: "1", repeat_unit: "" };
 }
-function Os(t) {
+function Us(t) {
   return {
     note: t.note ?? "",
     pick: t.due_date ? "custom" : "someday",
     date: t.due_date ?? "",
-    time: t.due_time ?? Et,
+    time: t.due_time ?? St,
     repeat_every: String(t.repeat_every ?? 1),
     repeat_unit: t.repeat_unit ?? ""
   };
@@ -1624,7 +1630,7 @@ function oe(t) {
   const i = Dn(t.repeat_every);
   return i === null ? null : { note: e, due_at: n, repeat_every: i, repeat_unit: t.repeat_unit };
 }
-function Hs(t, e) {
+function Ls(t, e) {
   return {
     get: (n) => (t.get(e) ?? {})[n],
     set: (n, i) => t.set(e, { ...t.get(e) ?? {}, [n]: i }),
@@ -1634,14 +1640,14 @@ function Hs(t, e) {
 function On(t, e, n, i = !1) {
   const s = t.get("pick"), a = (p) => {
     if (t.set("pick", p), p === "custom") return;
-    const v = Rs(p, e);
-    t.set("date", v ? v.slice(0, 10) : ""), t.set("time", v ? v.slice(11) : Et), t.set("repeat_unit", "");
+    const v = Ms(p, e);
+    t.set("date", v ? v.slice(0, 10) : ""), t.set("time", v ? v.slice(11) : St), t.set("repeat_unit", "");
   }, r = String(t.get("repeat_unit") ?? ""), l = String(t.get("repeat_every") ?? ""), c = Dn(l), d = (p) => String(t.get(p) ?? ""), u = (p) => (v) => t.set(p, v.target.value);
-  return o`${X(t, "note", "Note", Ps)}
+  return o`${X(t, "note", "Note", Ds)}
     <div class="field">
       <span>Remind me</span>
       <div class="pills" style="flex-wrap:wrap">
-        ${Is.map(
+        ${Os.map(
     (p) => o`<button
             class="pill ${s === p.pick ? "on" : ""}"
             aria-pressed=${s === p.pick ? "true" : "false"}
@@ -1663,7 +1669,7 @@ function On(t, e, n, i = !1) {
           </label>
           ${xt(t, "repeat_unit", "Repeat", [
     { value: "", label: "Doesn't repeat" },
-    ...n.map((p) => ({ value: p, label: Ds[p] ?? p }))
+    ...n.map((p) => ({ value: p, label: Hs[p] ?? p }))
   ])}
           ${r ? o`<label class="field">
                 <span>Every</span>
@@ -1672,8 +1678,8 @@ function On(t, e, n, i = !1) {
                 <div class="muted" style="font-size:12px">${c === null ? `A number from 1 to ${at}` : At(c, r)}</div>
               </label>` : h}` : h}`;
 }
-const Us = "https://claude.ai/new";
-function Ls(t, e, n, i) {
+const zs = "https://claude.ai/new";
+function Gs(t, e, n, i) {
   return t.drafts.open(e, n, () => {
     const { interaction_types: s, today: a } = $(t);
     return {
@@ -1692,7 +1698,7 @@ const Zt = (t) => ({
   notes: t.notes.trim() || null
 });
 function Hn(t, e, n) {
-  const i = n ? `edit:${n.id}` : `log:${e.id}`, s = Ls(t, i, n ? f.editInteraction(n.id) : f.logInteraction(e.id), n), a = $(t).interaction_types, r = () => {
+  const i = n ? `edit:${n.id}` : `log:${e.id}`, s = Gs(t, i, n ? f.editInteraction(n.id) : f.logInteraction(e.id), n), a = $(t).interaction_types, r = () => {
     t.drafts.drop(i), O(n ? f.interaction(n.id) : f.person(e.id));
   }, l = (m) => t.drafts.patch(i, m), c = !s.reminder || oe(s.reminder) !== null && $(t).people.some((m) => m.id === s.reminder?.person), d = s.summary.trim() !== "" && s.date !== "" && s.type !== "" && c, u = (m) => Tn(t.writeError, m), p = (m) => {
     const g = u(m);
@@ -1755,8 +1761,8 @@ function Hn(t, e, n) {
               .value=${k(s.notes)} @input=${(m) => l({ notes: m.target.value })}></textarea>
             ${p("notes")}
           </label>
-          ${zs(t, i, s, n, e)}
-          <a href=${Us} target="_blank" rel="noopener noreferrer" style="display:grid;justify-items:center;gap:8px;padding:8px 0">
+          ${Fs(t, i, s, n, e)}
+          <a href=${zs} target="_blank" rel="noopener noreferrer" style="display:grid;justify-items:center;gap:8px;padding:8px 0">
             <span class="action primary" style="width:44px;height:44px;border-radius:50%">${w.mic}</span>
             <span class="muted" style="font-size:11.5px">Or tell Claude about it, and it logs it in Hearth for you.</span>
           </a>
@@ -1765,13 +1771,13 @@ function Hn(t, e, n) {
     </div>
   </div>`;
 }
-function zs(t, e, n, i, s) {
+function Fs(t, e, n, i, s) {
   if (i) return h;
   const a = (p) => t.drafts.patch(e, { reminder: p });
   if (!n.reminder) return o`<button class="btn secondary" @click=${() => a({ ...In(), person: s.id })}>Add reminder</button>`;
-  const { people: r, today: l, reminder_units: c } = $(t), d = Hs(V(t, e), "reminder"), u = r.find((p) => p.id === n.reminder?.person);
+  const { people: r, today: l, reminder_units: c } = $(t), d = Ls(V(t, e), "reminder"), u = r.find((p) => p.id === n.reminder?.person);
   return o`<div class="label">Reminder</div>
-    ${me(t, {
+    ${ge(t, {
     id: "log-reminder-person",
     label: "For",
     path: f.logInteraction(s.id),
@@ -1801,19 +1807,19 @@ function Ln(t, e, n, i) {
   return o`<div class="label" style=${n}>Reminders</div>
     <div class="card" style=${i}>${e.map((a) => Un(t, a, s))}</div>`;
 }
-function Gs(t, e, n) {
+function Bs(t, e, n) {
   return [
     n ? { icon: w.pencil, label: "Edit", href: f.editInteraction(e.id) } : { icon: w.pencil, label: "Edit", disabled: !0 },
     {
       icon: w.trash,
       label: "Delete interaction",
-      onClick: () => t.drafts.put(St(e.id), f.interaction(e.id), {})
+      onClick: () => t.drafts.put(Et(e.id), f.interaction(e.id), {})
     }
   ];
 }
-const St = (t) => `confirm-delete:interaction:${t}`;
-function Fs(t, e, n) {
-  const i = St(e.id);
+const Et = (t) => `confirm-delete:interaction:${t}`;
+function js(t, e, n) {
+  const i = Et(e.id);
   return M({
     title: "Delete this interaction?",
     lines: [`“${e.summary}” on ${kn(e.date)} is removed for good. This can't be undone.`],
@@ -1832,7 +1838,7 @@ function zn(t, e, n) {
   return {
     title: null,
     back: !0,
-    actions: Gs(t, r, c),
+    actions: Bs(t, r, c),
     body: o`<div class="page" style="padding:20px;display:grid;gap:18px">
       ${l.length ? o`<div style="display:grid;gap:12px">
             ${l.length > 1 ? o`<div class="label">People</div>` : h}
@@ -1853,10 +1859,10 @@ function zn(t, e, n) {
         <a class="accent" href=${f.newInteractionReminder(r.id)} style="display:block;font-size:12.5px;padding:8px 0">Add reminder</a>
       </div>
     </div>`,
-    overlay: o`${n === "edit" && c ? Hn(t, c, r) : h}${t.drafts.get(St(e)) ? Fs(t, r, c) : h}`
+    overlay: o`${n === "edit" && c ? Hn(t, c, r) : h}${t.drafts.get(Et(e)) ? js(t, r, c) : h}`
   };
 }
-const Gn = "That file isn't a photo Hearth can use.", Bs = 4e6;
+const Gn = "That file isn't a photo Hearth can use.", Vs = 4e6;
 class ie extends Error {
   constructor(e = Gn) {
     super(e), this.name = "PhotoUnusable";
@@ -1880,12 +1886,12 @@ function Qt(t, e, n, i) {
   if (!t) throw new Error("no 2d canvas");
   t.fillStyle = "white", t.fillRect(0, 0, n, i), t.drawImage(e, 0, 0, n, i);
 }
-function js(t) {
+function qs(t) {
   let e = "";
   for (let i = 0; i < t.length; i += 32768) e += String.fromCharCode(...t.subarray(i, i + 32768));
   return btoa(e);
 }
-async function Vs(t, e = 1024, n = 0.85, i = Fn) {
+async function Ks(t, e = 1024, n = 0.85, i = Fn) {
   let s;
   try {
     s = await i.decode(t);
@@ -1904,22 +1910,22 @@ async function Vs(t, e = 1024, n = 0.85, i = Fn) {
     }
     let p;
     try {
-      p = js(new Uint8Array(await u.arrayBuffer()));
+      p = qs(new Uint8Array(await u.arrayBuffer()));
     } catch {
       throw new ie();
     }
-    if (p.length > Bs) throw new ie();
+    if (p.length > Vs) throw new ie();
     return p;
   } finally {
     s.close?.();
   }
 }
-async function qs(t, e, n, i, s = Fn) {
+async function Ys(t, e, n, i, s = Fn) {
   if (t.shrinkingPhoto) return !1;
   let a;
   t.setShrinkingPhoto(!0);
   try {
-    a = await Vs(i, 1024, 0.85, s);
+    a = await Ks(i, 1024, 0.85, s);
   } catch {
     return t.showToast(Gn), !1;
   } finally {
@@ -1930,7 +1936,7 @@ async function qs(t, e, n, i, s = Fn) {
 function Bn(t, e, n, i) {
   return o`<input class="file-input" type="file" accept="image/*" ?disabled=${i} @change=${(a) => {
     const r = a.target, l = r.files?.[0];
-    r.value = "", l && qs(t, e, n, l);
+    r.value = "", l && Ys(t, e, n, l);
   }} />`;
 }
 const jn = (t) => t.busy || t.shrinkingPhoto;
@@ -1946,7 +1952,7 @@ function Tt(t, e) {
     </div>
   </div>`;
 }
-function Ks(t, e, n = 76) {
+function Ws(t, e, n = 76) {
   const { kind: i, id: s, name: a, photoUrl: r } = e, l = jn(t), c = r ? "Change photo" : "Add photo";
   return o`<label class="file-btn photo-tap" aria-label=${c} title=${c} aria-disabled=${l ? "true" : "false"}>
     ${C(a, r, n)} ${Bn(t, i, s, l)}
@@ -1964,33 +1970,33 @@ function Rt(t, e) {
   }
   return s.sort(nt);
 }
-const Vn = (t) => `edit:group:${t}`, be = "edit:group:new", rt = (t) => `confirm-delete:group:${t}`, Ke = (t, e) => o`<div class="label form-section">${t}</div>
+const Vn = (t) => `edit:group:${t}`, $e = "edit:group:new", rt = (t) => `confirm-delete:group:${t}`, Ke = (t, e) => o`<div class="label form-section">${t}</div>
     ${e}`;
 function qn(t, e, n) {
   const i = V(t, e), s = { ...i, error: (a) => a === "name" && n ? "Enter a name." : i.error(a) };
   return o`${N(s, "name", "Name", { required: !0, maxlength: 200 })}
   ${X(s, "description", "Description", 2e4)}`;
 }
-function Ys(t) {
-  const n = !t.drafts.open(be, f.newGroup(), () => ({ name: "", description: "" })).name.trim(), i = async () => {
-    const s = t.drafts.get(be);
+function Js(t) {
+  const n = !t.drafts.open($e, f.newGroup(), () => ({ name: "", description: "" })).name.trim(), i = async () => {
+    const s = t.drafts.get($e);
     if (!s || !s.name.trim()) return;
     const a = await t.save("contact_group", null, { ...s });
-    a && (t.drafts.drop(be), z(f.editGroup(a.id), !0));
+    a && (t.drafts.drop($e), z(f.editGroup(a.id), !0));
   };
   return {
     title: "New group",
     back: !0,
     actions: [],
     body: o`<div class="page form">
-      ${qn(t, be, n)}
+      ${qn(t, $e, n)}
       <button class="btn" ?disabled=${n || t.busy} @click=${i}>Create group</button>
     </div>`
   };
 }
-function Ws(t, e) {
+function Xs(t, e) {
   const n = Rt(e.member_ids, $(t).people);
-  return me(t, {
+  return ge(t, {
     id: "group-members",
     label: "Add a member",
     path: f.editGroup(e.id),
@@ -2001,7 +2007,7 @@ function Ws(t, e) {
     disabled: t.busy
   });
 }
-function Js(t, e) {
+function Zs(t, e) {
   const n = rt(e.id), i = e.member_ids.length;
   return M({
     title: `Delete ${e.name}?`,
@@ -2014,9 +2020,9 @@ function Js(t, e) {
     }
   });
 }
-function Xs(t, e) {
+function Qs(t, e) {
   const n = $(t).groups.find((c) => c.id === e);
-  if (!n) return t.isArriving(e) ? pe : G("group");
+  if (!n) return t.isArriving(e) ? fe : G("group");
   const i = Vn(e), s = f.editGroup(e), r = !t.drafts.open(i, s, () => ({ name: n.name, description: n.description ?? "" })).name.trim(), l = async () => {
     const c = t.drafts.get(i), d = t.drafts.base(i);
     !c || !d || !c.name.trim() || await t.save("contact_group", e, { ...c }, { ...d }) && (t.drafts.drop(i), O(f.group(e)));
@@ -2029,12 +2035,12 @@ function Xs(t, e) {
       ${Ke("Photo", Tt(t, { kind: "contact_group", id: e, name: n.name, photoUrl: n.photo_url }))}
       ${Ke("Details", qn(t, i, r))}
       <button class="btn" ?disabled=${r || t.busy} @click=${l}>Save</button>
-      ${Ke("Members", Ws(t, n))}
+      ${Ke("Members", Xs(t, n))}
       <button class="btn danger" style="margin-top:24px" ?disabled=${t.busy} @click=${() => t.drafts.put(rt(e), s, {})}>
         Delete group
       </button>
     </div>`,
-    overlay: t.drafts.get(rt(e)) ? Js(t, n) : void 0
+    overlay: t.drafts.get(rt(e)) ? Zs(t, n) : void 0
   };
 }
 const Kn = (t) => ({
@@ -2044,33 +2050,33 @@ const Kn = (t) => ({
   how_i_know_them: null,
   birthday: null,
   birth_year_unknown: !1
-}), Zs = "Name (leave blank to use the generated name)", Yn = (t) => `edit:household:${t}`, $e = "edit:household:new", Ge = (t) => `confirm-delete:household:${t}`, Fe = (t) => `confirm-dissolve:household:${t}`, Be = (t) => `confirm-move:household:${t}`, Ye = (t, e) => o`<div class="label form-section">${t}</div>
+}), ea = "Name (leave blank to use the generated name)", Yn = (t) => `edit:household:${t}`, _e = "edit:household:new", Ge = (t) => `confirm-delete:household:${t}`, Fe = (t) => `confirm-dissolve:household:${t}`, Be = (t) => `confirm-move:household:${t}`, Ye = (t, e) => o`<div class="label form-section">${t}</div>
     ${e}`, ot = (t) => ({ name_override: t.name_override, address: t.address, notes: t.notes });
 function Wn(t, e) {
-  const n = N(t, "name_override", Zs, { maxlength: 200 });
+  const n = N(t, "name_override", ea, { maxlength: 200 });
   return o`${e ? o`<div class="highlight">${n}</div>` : n} ${it(t, "address", "Address")}
   ${X(t, "notes", "Notes", 2e4)}`;
 }
-function Qs(t) {
+function ta(t) {
   const e = f.newHousehold();
-  t.drafts.open($e, e, () => ({ name_override: "", address: "", notes: "" }));
+  t.drafts.open(_e, e, () => ({ name_override: "", address: "", notes: "" }));
   const n = async () => {
-    const i = t.drafts.get($e);
+    const i = t.drafts.get(_e);
     if (!i) return;
     const s = await t.save("household", null, ot(i));
-    s && (t.drafts.drop($e), z(f.editHousehold(s.id), !0));
+    s && (t.drafts.drop(_e), z(f.editHousehold(s.id), !0));
   };
   return {
     title: "New household",
     back: !0,
     actions: [],
     body: o`<div class="page form">
-      ${Wn(V(t, $e), !1)}
+      ${Wn(V(t, _e), !1)}
       <button class="btn" ?disabled=${t.busy} @click=${n}>Create household</button>
     </div>`
   };
 }
-function ea(t, e) {
+function na(t, e) {
   const n = f.editHousehold(e.id);
   let i = h;
   switch (e.name_status) {
@@ -2103,7 +2109,7 @@ function ea(t, e) {
   </div>`;
 }
 const lt = (t, e, n) => t.save("person", e, { household_id: n });
-function ta(t, e) {
+function ia(t, e) {
   const { people: n, relationships: i } = $(t), s = kt(Rt(e.member_ids, n), e.member_ids, i, (l) => l), a = f.editHousehold(e.id), r = (l) => {
     const c = n.find((d) => d.id === l);
     if (c?.household_id && c.household_id !== e.id) {
@@ -2112,7 +2118,7 @@ function ta(t, e) {
     }
     lt(t, l, e.id);
   };
-  return me(t, {
+  return ge(t, {
     id: "household-members",
     label: "Add a member",
     path: a,
@@ -2124,7 +2130,7 @@ function ta(t, e) {
     disabled: t.busy
   });
 }
-function na(t, e, n) {
+function sa(t, e, n) {
   const i = Be(e.id), s = $(t), a = s.households.find((l) => l.id === n.household_id), r = a ? _t(a, s.people) : "their household";
   return M({
     title: `Move ${n.name} from ${r} to this household?`,
@@ -2137,16 +2143,16 @@ function na(t, e, n) {
     }
   });
 }
-const ia = (t) => `${t} ${t === 1 ? "person stays" : "people stay"}; they just won't have a household.`;
+const aa = (t) => `${t} ${t === 1 ? "person stays" : "people stay"}; they just won't have a household.`;
 function Jn(t, e) {
   for (const n of [Yn(e), Ge(e), Fe(e), Be(e)]) t.drafts.drop(n);
   t.setSearch({ chip: "households" }), z(f.search(), !0);
 }
-function sa(t, e) {
+function ra(t, e) {
   const n = Ge(e.id);
   return M({
     title: `Delete ${D(e)}?`,
-    lines: [ia(e.member_ids.length), "This can't be undone."],
+    lines: [aa(e.member_ids.length), "This can't be undone."],
     confirmLabel: "Delete household",
     busy: t.busy,
     onCancel: () => t.drafts.drop(n),
@@ -2155,7 +2161,7 @@ function sa(t, e) {
     }
   });
 }
-function aa(t, e) {
+function oa(t, e) {
   const n = Fe(e.id);
   return M({
     title: "Dissolve this household?",
@@ -2168,16 +2174,16 @@ function aa(t, e) {
     }
   });
 }
-function ra(t, e) {
+function la(t, e) {
   const n = e.id;
-  if (t.drafts.get(Ge(n))) return sa(t, e);
-  if (t.drafts.get(Fe(n))) return aa(t, e);
+  if (t.drafts.get(Ge(n))) return ra(t, e);
+  if (t.drafts.get(Fe(n))) return oa(t, e);
   const i = t.drafts.get(Be(n)), s = i && $(t).people.find((a) => a.id === i.personId);
-  return s ? na(t, e, s) : void 0;
+  return s ? sa(t, e, s) : void 0;
 }
-function oa(t, e) {
+function ca(t, e) {
   const n = $(t).households.find((r) => r.id === e);
-  if (!n) return t.isArriving(e) ? pe : G("household");
+  if (!n) return t.isArriving(e) ? fe : G("household");
   const i = Yn(e), s = f.editHousehold(e);
   t.drafts.open(i, s, () => ({
     name_override: n.name_override ?? "",
@@ -2193,16 +2199,16 @@ function oa(t, e) {
     back: !0,
     actions: [],
     body: o`<div class="page form">
-      ${ea(t, n)}
+      ${na(t, n)}
       ${Ye("Photo", Tt(t, { kind: "household", id: e, name: D(n), photoUrl: n.photo_url }))}
       ${Ye("Details", Wn(V(t, i), n.name_status === "needs_name"))}
       <button class="btn" ?disabled=${t.busy} @click=${a}>Save</button>
-      ${Ye("Members", ta(t, n))}
+      ${Ye("Members", ia(t, n))}
       <button class="btn danger" style="margin-top:24px" ?disabled=${t.busy} @click=${() => t.drafts.put(Ge(e), s, {})}>
         Delete household
       </button>
     </div>`,
-    overlay: ra(t, n)
+    overlay: la(t, n)
   };
 }
 function Xn(t, e, n, i) {
@@ -2217,19 +2223,19 @@ function Xn(t, e, n, i) {
         ${e.subtitle ? o`<div class="muted" style="font-size:12.5px;margin-top:4px">${e.subtitle}</div>` : h}
         ${e.prompt ? o`<a class="warning name-prompt" style="display:block;font-size:12.5px;margin-top:4px" href=${e.prompt.href}>${e.prompt.text}</a>` : h}
         <!-- The members actually shown, not the raw id count. -->
-        <div class="label" style="margin-top:6px">${Oe(l.length, "member").toUpperCase()}</div>
+        <div class="label" style="margin-top:6px">${pe(l.length, "member").toUpperCase()}</div>
       </div>
       <div class="list">${l.map((c) => tt(c))}</div>
     </div>`
   };
 }
-function la(t, e) {
+function da(t, e) {
   const n = $(t).households.find((r) => r.id === e);
   if (!n) return G("household");
   const i = f.editHousehold(e), s = n.name_status === "needs_name" ? { text: "This household needs a name. Name it", href: i } : n.name_status === "not_a_household" ? { text: "This isn't a household any more. Review it", href: i } : null, a = { title: D(n), muted: !Z(n), subtitle: null, prompt: s, editHref: i };
   return Xn(t, a, n.member_ids, !0);
 }
-function ca(t, e) {
+function ha(t, e) {
   const n = $(t).groups.find((i) => i.id === e);
   return n ? Xn(t, { title: n.name, muted: !1, subtitle: n.description, prompt: null, editHref: f.editGroup(e) }, n.member_ids, !1) : G("group");
 }
@@ -2242,31 +2248,31 @@ function Zn(t) {
   const e = t.replace(/\D/g, "");
   return e.length === 10 ? `+1${e}` : e.length === 11 && e.startsWith("1") ? `+${e}` : null;
 }
-function da(t) {
+function ua(t) {
   const e = Zn(t);
   return e ? `tel:${e}` : null;
 }
-function ha(t) {
+function pa(t) {
   const e = Zn(t);
   return e ? `sms:${e}` : null;
 }
-function ua(t) {
+function fa(t) {
   const e = t?.trim() ?? "";
   return e === "" || /\s/.test(e) ? null : `mailto:${e}`;
 }
 function en(t) {
   return t ? typeof t.lat == "number" && typeof t.lon == "number" ? !0 : (t.formatted?.trim() ?? "") !== "" : !1;
 }
-function pa(t, e) {
+function ma(t, e) {
   return en(t.address) ? t.address : en(e?.address) ? e.address : null;
 }
-function fa(t, e) {
-  const n = pa(t, e);
+function ga(t, e) {
+  const n = ma(t, e);
   if (!n) return null;
   const i = n.formatted ?? "";
   return typeof n.lat == "number" && typeof n.lon == "number" ? `https://maps.apple.com/?ll=${n.lat},${n.lon}&q=${encodeURIComponent(i)}` : i ? `https://maps.apple.com/?q=${encodeURIComponent(i)}` : null;
 }
-function _e(t) {
+function we(t) {
   const e = t?.trim() ?? "";
   if (!e) return null;
   try {
@@ -2276,7 +2282,7 @@ function _e(t) {
     return null;
   }
 }
-const ma = "/config/integrations/integration/hearth_crm", Qn = "contact missing", ei = "create uncertain", Ee = "confirm-google-enable", Se = "confirm-google-clear";
+const va = "/config/integrations/integration/hearth_crm", Qn = "contact missing", ei = "create uncertain", Ee = "confirm-google-enable", Te = "confirm-google-clear";
 function ti(t) {
   switch (t) {
     case Qn:
@@ -2303,7 +2309,7 @@ function ni(t) {
       return null;
   }
 }
-function ga(t) {
+function ya(t) {
   const e = new Date(t);
   return Number.isNaN(e.getTime()) ? t : e.toLocaleString();
 }
@@ -2311,7 +2317,7 @@ function ii(t) {
   const e = [`${t.created} created`, `${t.updated} updated`];
   return t.photos && e.push(`${t.photos} photos`), t.errors && e.push(`${t.errors} with errors`), t.missing && e.push(`${t.missing} missing in Google`), t.pending && e.push(`${t.pending} still to do`), e.join(", ");
 }
-function va() {
+function ba() {
   return o`<div class="card" style="padding:13px;display:grid;gap:10px">
     <div class="muted" style="font-size:12.5px">
       Hearth can keep your contacts in your Google account up to date. It's optional, and Hearth works the same without it.
@@ -2319,22 +2325,22 @@ function va() {
     <div class="muted" style="font-size:12.5px">
       To connect: Settings → Devices & services → Hearth → Reconfigure.
     </div>
-    <a class="accent" style="font-size:12.5px" href=${ma} target="_blank" rel="noopener noreferrer">Open Hearth in Home Assistant</a>
+    <a class="accent" style="font-size:12.5px" href=${va} target="_blank" rel="noopener noreferrer">Open Hearth in Home Assistant</a>
   </div>`;
 }
-function ya(t) {
+function $a(t) {
   const { counts: e, last_run: n } = t, i = n ? ni(n) : null;
   return o`<div id="google-status" style="display:grid;gap:4px;font-size:12.5px">
     <div>
       ${e.synced} synced, ${e.pending} waiting, ${e.skipped} skipped${e.missing ? o`, ${e.missing} missing in Google` : h}${e.errors ? o`, ${e.errors} with errors` : h}
     </div>
     ${t.running ? o`<div class="muted">Syncing now…</div>` : h}
-    ${n && !n.dry_run ? o`<div class="muted">Last run ${ga(n.started_at)}: ${ii(n)}</div>` : o`<div class="muted">No sync has run yet.</div>`}
+    ${n && !n.dry_run ? o`<div class="muted">Last run ${ya(n.started_at)}: ${ii(n)}</div>` : o`<div class="muted">No sync has run yet.</div>`}
     ${i ? o`<div role="alert">${i}</div>` : h}
     ${t.last_error ? o`<div role="alert">The last run failed: ${t.last_error}</div>` : h}
   </div>`;
 }
-function ba(t, e) {
+function _a(t, e) {
   const n = !e.cutover_confirmed && !e.enabled, i = (s) => {
     const a = s.target;
     a.checked ? (a.checked = !1, t.drafts.put(Ee, f.settings(), {})) : t.setGoogleEnabled(!1);
@@ -2357,7 +2363,7 @@ function ba(t, e) {
         </div>` : h}
   </div>`;
 }
-function $a(t) {
+function wa(t) {
   const e = t.created - t.would_create.length;
   return o`<div id="google-preview" role="status" style="display:grid;gap:6px;font-size:12.5px">
     <div>
@@ -2370,18 +2376,18 @@ function $a(t) {
           ${e > 0 ? o`<div class="muted" id="google-preview-more">and ${e} more</div>` : h}` : h}
   </div>`;
 }
-function _a(t) {
+function xa(t) {
   const e = ni(t);
   return o`<div id="google-sync-result" role="status" style="display:grid;gap:4px;font-size:12.5px">
     <div>Sync finished: ${ii(t)}</div>
     ${e ? o`<div>${e}</div>` : h}
   </div>`;
 }
-function wa(t) {
+function ka(t) {
   return $(t).people.filter((e) => e.google_sync_error);
 }
-function xa(t) {
-  const e = wa(t);
+function Ca(t) {
+  const e = ka(t);
   return e.length ? o`<div id="google-problems" style="display:grid;gap:10px">
     <div class="label" style="padding:0">Needs attention</div>
     ${e.map((n) => {
@@ -2394,7 +2400,7 @@ function xa(t) {
         ${a ? o`<button
               class="btn secondary"
               ?disabled=${t.busy}
-              @click=${() => t.drafts.put(Se, f.settings(), { personId: n.id, uncertain: s })}
+              @click=${() => t.drafts.put(Te, f.settings(), { personId: n.id, uncertain: s })}
             >
               Create a new contact
             </button>` : h}
@@ -2402,11 +2408,11 @@ function xa(t) {
   })}
   </div>` : h;
 }
-function ka(t) {
+function Aa(t) {
   const { status: e, loadError: n, preview: i, lastSync: s, working: a } = t.google;
   return e ? e.connected ? o`<div class="card" style="padding:13px;display:grid;gap:12px">
     ${n ? o`<div class="muted" id="google-refresh-error" role="status" style="font-size:12.5px">Couldn't refresh Google status</div>` : h}
-    ${ya(e)} ${ba(t, e)}
+    ${$a(e)} ${_a(t, e)}
     <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn secondary" id="google-preview-btn" ?disabled=${t.busy || a !== null} @click=${() => void t.previewGoogle()}>
         ${a === "preview" ? "Previewing…" : "Preview"}
@@ -2420,12 +2426,12 @@ function ka(t) {
         ${a === "sync" ? "Syncing…" : "Sync now"}
       </button>
     </div>
-    ${i ? $a(i) : h} ${s ? _a(s) : h} ${xa(t)}
-  </div>` : va() : o`<div class="card" style="padding:13px">
+    ${i ? wa(i) : h} ${s ? xa(s) : h} ${Ca(t)}
+  </div>` : ba() : o`<div class="card" style="padding:13px">
       <div class="muted" style="font-size:12.5px">${n ? `Couldn't load the Google sync status: ${n}` : "Loading…"}</div>
     </div>`;
 }
-function Ca(t) {
+function Sa(t) {
   if (t.drafts.get(Ee))
     return M({
       title: "Turn on Google sync?",
@@ -2437,7 +2443,7 @@ function Ca(t) {
         t.drafts.drop(Ee), t.setGoogleEnabled(!0);
       }
     });
-  const e = t.drafts.get(Se);
+  const e = t.drafts.get(Te);
   if (e)
     return M({
       title: "Create a new contact?",
@@ -2446,29 +2452,29 @@ function Ca(t) {
       ],
       confirmLabel: "Create new contact",
       busy: t.busy,
-      onCancel: () => t.drafts.drop(Se),
+      onCancel: () => t.drafts.drop(Te),
       onConfirm: () => {
-        t.drafts.drop(Se), t.clearGoogleContact(e.personId);
+        t.drafts.drop(Te), t.clearGoogleContact(e.personId);
       }
     });
 }
-function we(t, e, n) {
+function xe(t, e, n) {
   return o`<a class="action" href=${n} target="_blank" rel="noopener noreferrer" aria-label=${e} title=${e}
     >${t}</a
   >`;
 }
-function Aa(t, e) {
-  const n = da(t.phone), i = ha(t.phone), s = ua(t.email), a = fa(t, e);
+function Ea(t, e) {
+  const n = ua(t.phone), i = pa(t.phone), s = fa(t.email), a = ga(t, e);
   return o`<div class="actions-row">
     <a class="action primary" href=${f.logInteraction(t.id)} aria-label="Log interaction" title="Log interaction"
       >${w.plus}</a
     >
     <a class="action" href=${f.newReminder(t.id)} aria-label="Add reminder" title="Add reminder">${w.bell}</a>
-    ${n ? we(w.phone, "Call", n) : h} ${i ? we(w.message, "Message", i) : h}
-    ${s ? we(w.envelope, "Email", s) : h} ${a ? we(w.mapPin, "Map", a) : h}
+    ${n ? xe(w.phone, "Call", n) : h} ${i ? xe(w.message, "Message", i) : h}
+    ${s ? xe(w.envelope, "Email", s) : h} ${a ? xe(w.mapPin, "Map", a) : h}
   </div>`;
 }
-function Ea(t, e) {
+function Ta(t, e) {
   const n = e.person;
   return o`<div style="display:flex;align-items:center;gap:10px;padding:6px 0">
     <a class="connection" href=${f.person(n.id)} style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
@@ -2485,7 +2491,7 @@ function Ea(t, e) {
   </div>`;
 }
 const tn = o`<div style="border-top:1px solid var(--border);margin:9px 0"></div>`;
-function Sa(t) {
+function Ra(t) {
   const e = Z(t);
   return o`<a href=${f.household(t.id)} style="display:flex;justify-content:space-between;padding-bottom:2px">
     <span class="mono household-name ${e ? "accent" : "muted"}" style="font-size:9.5px"
@@ -2494,13 +2500,13 @@ function Sa(t) {
     <span class="mono muted" style="font-size:9px">HOUSEHOLD</span>
   </a>`;
 }
-function Ta(t, e) {
-  const { people: n, households: i, groups: s, relationships: a, me_person_id: r } = e, l = Cs(t.id, { people: n, households: i, groups: s, relationships: a, excludedId: r }), c = (u) => Ea(t.id, u), d = o`<a class="accent add-relationship" href=${f.newRelationship(t.id)} style="display:block;font-size:12.5px;padding:8px 20px 18px"
+function Na(t, e) {
+  const { people: n, households: i, groups: s, relationships: a, me_person_id: r } = e, l = Ss(t.id, { people: n, households: i, groups: s, relationships: a, excludedId: r }), c = (u) => Ta(t.id, u), d = o`<a class="accent add-relationship" href=${f.newRelationship(t.id)} style="display:block;font-size:12.5px;padding:8px 20px 18px"
     >Add relationship</a
   >`;
-  return ks(l) ? o`<div class="label" style="padding:0 20px 8px">Connections</div>${d}` : o`<div class="label" style="padding:0 20px 8px">Connections</div>
+  return As(l) ? o`<div class="label" style="padding:0 20px 8px">Connections</div>${d}` : o`<div class="label" style="padding:0 20px 8px">Connections</div>
     <div class="card">
-      ${l.household ? o`${Sa(l.household)} ${l.householdMembers.map(c)}` : h}
+      ${l.household ? o`${Ra(l.household)} ${l.householdMembers.map(c)}` : h}
       ${l.others.length ? o`${l.household ? o`${tn}<div class="mono muted" style="font-size:9.5px">ELSEWHERE</div>` : h}
           ${l.others.map(c)}` : h}
       ${l.groups.length ? o`${l.household || l.others.length ? tn : h}
@@ -2515,12 +2521,12 @@ function Ta(t, e) {
     </div>
     ${d}`;
 }
-function Ra(t) {
+function Ma(t) {
   const n = [
-    [_e(t.website), w.globe, "Website"],
-    [_e(t.linkedin), w.linkedIn, "LinkedIn profile"],
-    [_e(t.facebook), w.facebook, "Facebook profile"],
-    [_e(t.instagram), w.instagram, "Instagram profile"]
+    [we(t.website), w.globe, "Website"],
+    [we(t.linkedin), w.linkedIn, "LinkedIn profile"],
+    [we(t.facebook), w.facebook, "Facebook profile"],
+    [we(t.instagram), w.instagram, "Instagram profile"]
   ].filter(([i]) => i);
   return n.length ? o`<div style="display:flex;gap:14px;padding:0 20px 18px">
     ${n.map(
@@ -2530,7 +2536,7 @@ function Ra(t) {
   )}
   </div>` : h;
 }
-function Na(t) {
+function Pa(t) {
   return t.length ? o`<div class="label" style="padding:0 20px 8px">Timeline</div>
     <div style="display:grid;gap:16px;padding:0 20px 20px">
       ${t.map(
@@ -2545,9 +2551,9 @@ function Na(t) {
     </div>` : h;
 }
 function Nt(t, e, n) {
-  const i = $(t), s = i.people.find((c) => c.id === e);
-  if (!s) return t.isArriving(e) ? pe : G("person");
-  const a = s.household_id ? i.households.find((c) => c.id === s.household_id) ?? null : null, r = [s.occupation, s.employer].filter(Boolean).join(" - "), l = s.how_i_know_them?.trim();
+  const i = $(t), s = i.people.find((d) => d.id === e);
+  if (!s) return t.isArriving(e) ? fe : G("person");
+  const a = s.household_id ? i.households.find((d) => d.id === s.household_id) ?? null : null, r = [s.occupation, s.employer].filter(Boolean).join(" - "), l = s.how_i_know_them?.trim(), c = ns(s.message_stats);
   return {
     title: null,
     back: !0,
@@ -2562,21 +2568,22 @@ function Nt(t, e, n) {
     ],
     body: o`<div class="page">
       <div style="display:grid;justify-items:center;gap:6px;padding:8px 20px 18px;text-align:center">
-        ${Ks(t, { kind: "person", id: s.id, name: s.name, photoUrl: s.photo_url })}
+        ${Ws(t, { kind: "person", id: s.id, name: s.name, photoUrl: s.photo_url })}
         <div class="h-serif" style="font-size:21px">${s.name}</div>
         ${r ? o`<div class="muted" style="font-size:12.5px">${r}</div>` : h}
         ${l ? o`<div class="muted" style="font-size:12.5px">${l}</div>` : h}
         ${s.birthday ? o`<div class="muted" style="font-size:12.5px">${Zi(s.birthday, s.birth_year_unknown, s.age)}</div>` : h}
+        ${c ? o`<div class="muted" style="font-size:12px">${c}</div>` : h}
         ${s.close_friend ? o`<div class="mono accent" style="font-size:10px;padding:4px 12px;border:1px dashed var(--thread);border-radius:999px;margin-top:4px">
               ◆ Close Friend rotation
             </div>` : h}
       </div>
       ${s.google_sync_error ? o`<a class="notice google-error" href=${f.settings()} style="display:block">Google sync: ${ti(s.google_sync_error)}</a>` : h}
-      ${Aa(s, a)}
+      ${Ea(s, a)}
       ${s.relationship_summary ? o`<div class="label" style="padding:0 20px 8px">Relationship summary</div>
             <div class="card" style="border-left:3px solid var(--accent);padding:14px;font-size:12.5px;white-space:pre-wrap">${s.relationship_summary}</div>` : h}
-      ${Ln(t, i.reminders.filter((c) => c.person_id === s.id && c.state !== "done"), "padding:0 20px 8px", "padding:0")}
-      ${Ta(s, i)} ${Ra(s)} ${Na(fs(i.interactions, s.id))}
+      ${Ln(t, i.reminders.filter((d) => d.person_id === s.id && d.state !== "done"), "padding:0 20px 8px", "padding:0")}
+      ${Na(s, i)} ${Ma(s)} ${Pa(gs(i.interactions, s.id))}
     </div>`,
     overlay: n === "log" ? Hn(t, s, null) : void 0
   };
@@ -2596,11 +2603,11 @@ const ct = "new", si = [
   "instagram",
   "notes",
   "relationship_summary"
-], Ma = ["favorite", "close_friend"], Mt = (t) => `edit:person:${t}`, dt = (t) => `confirm-delete:person:${t}`;
-function Pa(t, e) {
+], Ia = ["favorite", "close_friend"], Mt = (t) => `edit:person:${t}`, dt = (t) => `confirm-delete:person:${t}`;
+function Da(t, e) {
   return t.groups.filter((n) => n.member_ids.includes(e)).map((n) => n.id);
 }
-function Ia(t, e) {
+function Oa(t, e) {
   return {
     ...Object.fromEntries(si.map((i) => [i, t[i] ?? ""])),
     favorite: t.favorite,
@@ -2610,29 +2617,29 @@ function Ia(t, e) {
     address: t.address?.formatted ?? "",
     school: t.school?.formatted ?? "",
     household_id: t.household_id ?? "",
-    group_ids: Pa(e, t.id),
+    group_ids: Da(e, t.id),
     saving: !1
   };
 }
 function nn(t, e) {
   const n = {};
   for (const i of si) n[i] = t[i];
-  for (const i of Ma) n[i] = t[i];
+  for (const i of Ia) n[i] = t[i];
   return n.birthday = t.birthday, n.birth_year_unknown = t.birthday !== "" && t.birth_year_unknown, n.address = t.address, n.school = t.school, n.household_id = e, n;
 }
-function Da(t, e) {
+function Ha(t, e) {
   const n = t.relationships.filter((d) => d.person_a_id === e || d.person_b_id === e).length, i = t.groups.filter((d) => d.member_ids.includes(e)).length, s = t.interactions.filter((d) => d.person_ids.includes(e)), a = s.filter((d) => d.person_ids.every((u) => u === e)).length, r = s.length - a, l = t.reminders.filter((d) => d.person_id === e).length, c = (d, u, p) => `${d} ${d === 1 ? u : p}`;
   return `Also removes ${c(n, "relationship", "relationships")} and ${c(i, "group membership", "group memberships")}. ${c(a, "interaction with only them is", "interactions with only them are")} deleted; ${c(r, "shared interaction keeps", "shared interactions keep")} the other people.` + (l ? ` ${c(l, "reminder about them is", "reminders about them are")} deleted.` : "");
 }
-function Oa(t, e) {
+function Ua(t, e) {
   const n = e.household_id ? t.households.find((i) => i.id === e.household_id) : void 0;
   return n ? [`They leave ${_t(n, t.people)}.`] : [];
 }
-function Ha(t, e) {
+function La(t, e) {
   const n = dt(e.id), i = $(t);
   return M({
     title: `Delete ${e.name}?`,
-    lines: [Da(i, e.id), ...Oa(i, e), "This can't be undone."],
+    lines: [Ha(i, e.id), ...Ua(i, e), "This can't be undone."],
     confirmLabel: "Delete",
     busy: t.busy,
     onCancel: () => t.drafts.drop(n),
@@ -2641,7 +2648,7 @@ function Ha(t, e) {
     }
   });
 }
-async function Ua(t, e) {
+async function za(t, e) {
   const n = Mt(e.id), i = t.drafts.get(n), s = t.drafts.base(n);
   if (!(!i || !s || i.saving || !i.name.trim())) {
     t.drafts.patch(n, { saving: !0 });
@@ -2670,11 +2677,11 @@ async function Ua(t, e) {
 }
 const P = (t, e) => o`<div class="label form-section">${t}</div>
     ${e}`;
-function La(t, e) {
+function Ga(t, e) {
   const n = t.households.map((i) => ({ value: i.id, label: _t(i, t.people) })).sort((i, s) => L(i.label, s.label));
   return e && e !== ct && !n.some((i) => i.value === e) && n.push({ value: e, label: "New household" }), [{ value: "", label: "None" }, ...n, { value: ct, label: "New household…" }];
 }
-function za(t, e, n, i) {
+function Fa(t, e, n, i) {
   if (!n.groups.length) return o`<div class="muted" style="font-size:12.5px">No groups yet.</div>`;
   const s = [...n.groups].sort((r, l) => L(r.name, l.name)), a = (r, l) => {
     const c = t.drafts.get(e)?.group_ids ?? [], d = l ? [...c.filter((u) => u !== r), r] : c.filter((u) => u !== r);
@@ -2694,10 +2701,10 @@ function za(t, e, n, i) {
   )}
   </div>`;
 }
-function Ga(t, e) {
+function Ba(t, e) {
   const n = $(t), i = n.people.find((p) => p.id === e);
-  if (!i) return t.isArriving(e) ? pe : G("person");
-  const s = Mt(e), a = f.editPerson(e), r = t.drafts.open(s, a, () => Ia(i, n)), l = !r.name.trim(), c = V(t, s), d = { ...c, error: (p) => p === "name" && l ? "Enter a name." : c.error(p) }, u = l || r.saving || t.busy;
+  if (!i) return t.isArriving(e) ? fe : G("person");
+  const s = Mt(e), a = f.editPerson(e), r = t.drafts.open(s, a, () => Oa(i, n)), l = !r.name.trim(), c = V(t, s), d = { ...c, error: (p) => p === "name" && l ? "Enter a name." : c.error(p) }, u = l || r.saving || t.busy;
   return {
     title: "Edit person",
     back: !0,
@@ -2717,7 +2724,7 @@ function Ga(t, e) {
         ${N(d, "email", "Email", { type: "email", autocomplete: "email", maxlength: 500 })}
         ${N(d, "email2", "Email 2", { type: "email", maxlength: 500 })}`
     )}
-      ${P("Dates", $s(d, "birthday", "Birthday", "birth_year_unknown"))}
+      ${P("Dates", ws(d, "birthday", "Birthday", "birth_year_unknown"))}
       ${P(
       "Flags",
       o`${st(d, "favorite", "Favorite")} ${st(d, "close_friend", "Close friend")}`
@@ -2725,16 +2732,16 @@ function Ga(t, e) {
       ${P("Places", o`${it(d, "address", "Address")} ${it(d, "school", "School")}`)}
       ${P(
       "Links",
-      o`${ye(d, "website", "Website")} ${ye(d, "linkedin", "LinkedIn")} ${ye(d, "facebook", "Facebook")}
-        ${ye(d, "instagram", "Instagram")}`
+      o`${be(d, "website", "Website")} ${be(d, "linkedin", "LinkedIn")} ${be(d, "facebook", "Facebook")}
+        ${be(d, "instagram", "Instagram")}`
     )}
       ${P(
       "Notes and summary",
       o`${X(d, "notes", "Notes", 2e4)} ${X(d, "relationship_summary", "Relationship summary", 2e4)}`
     )}
-      ${P("Household", xt(d, "household_id", "Household", La(n, r.household_id)))}
-      ${P("Groups", za(t, s, n, r.group_ids))}
-      <button class="btn" ?disabled=${u} @click=${() => void Ua(t, i)}>Save</button>
+      ${P("Household", xt(d, "household_id", "Household", Ga(n, r.household_id)))}
+      ${P("Groups", Fa(t, s, n, r.group_ids))}
+      <button class="btn" ?disabled=${u} @click=${() => void za(t, i)}>Save</button>
       <button
         class="btn danger"
         style="margin-top:24px"
@@ -2744,18 +2751,18 @@ function Ga(t, e) {
         Delete person
       </button>
     </div>`,
-    overlay: t.drafts.get(dt(e)) ? Ha(t, i) : void 0
+    overlay: t.drafts.get(dt(e)) ? La(t, i) : void 0
   };
 }
-const Fa = (t, e) => `edit:relationship:${t}:${e ?? "new"}`, ht = (t) => `confirm-delete:relationship:${t}`;
-function Ba(t, e, n) {
+const ja = (t, e) => `edit:relationship:${t}:${e ?? "new"}`, ht = (t) => `confirm-delete:relationship:${t}`;
+function Va(t, e, n) {
   const i = Nt(t, e, null), s = $(t), a = s.people.find((c) => c.id === e);
   if (!a) return i;
   let r, l = null;
-  return n !== null && (r = s.relationships.find((c) => c.id === n), l = r ? Le(r, e) : null, !r || !l) ? i : { ...i, overlay: ja(t, a, r ?? null, l) };
+  return n !== null && (r = s.relationships.find((c) => c.id === n), l = r ? Le(r, e) : null, !r || !l) ? i : { ...i, overlay: qa(t, a, r ?? null, l) };
 }
-function ja(t, e, n, i) {
-  const s = $(t), a = n?.id ?? null, r = Fa(e.id, a), l = n ? f.relationship(e.id, n.id) : f.newRelationship(e.id), c = t.drafts.open(r, l, () => ({
+function qa(t, e, n, i) {
+  const s = $(t), a = n?.id ?? null, r = ja(e.id, a), l = n ? f.relationship(e.id, n.id) : f.newRelationship(e.id), c = t.drafts.open(r, l, () => ({
     other: i?.otherId ?? "",
     type: i?.type ?? "",
     notes: n?.notes ?? ""
@@ -2788,7 +2795,7 @@ function ja(t, e, n, i) {
       </div>
       <div class="sheet-body">
         <div class="form">
-          ${me(t, {
+          ${ge(t, {
     id: "relationship-person",
     label: "Person",
     path: l,
@@ -2817,9 +2824,9 @@ function ja(t, e, n, i) {
       </div>
     </div>
   </div>
-  ${n && t.drafts.get(ht(n.id)) ? Va(t, e, s.people.find((y) => y.id === i?.otherId), n, v) : h}`;
+  ${n && t.drafts.get(ht(n.id)) ? Ka(t, e, s.people.find((y) => y.id === i?.otherId), n, v) : h}`;
 }
-function Va(t, e, n, i, s) {
+function Ka(t, e, n, i, s) {
   const a = ht(i.id), r = n?.name ?? "them";
   return M({
     title: `Remove the link between ${e.name} and ${r}?`,
@@ -2839,36 +2846,36 @@ function sn(t, e) {
     ${C(t.name, t.photo_url)}
     <span class="main">
       <div class="name">${t.name}</div>
-      <div class="sub">${n.last_contacted ? `Last: ${Me(n.last_contacted)}` : "No interactions yet"}</div>
+      <div class="sub">${n.last_contacted ? `Last: ${Pe(n.last_contacted)}` : "No interactions yet"}</div>
     </span>
     <span class="meta" style="color:${i}">${n.days_since_contact === null ? "—" : `${n.days_since_contact}d`}</span>
   </a>`;
 }
-const an = (t, e) => (t.contact_status.days_since_contact ?? 1 / 0) - (e.contact_status.days_since_contact ?? 1 / 0), qa = 10;
-function Ka(t) {
-  const { people: e, reminders: n, today: i } = $(t), { due: s, upcoming: a, someday: r } = Ms(n), l = new Map(e.map((p) => [p.id, p])), c = (p) => p.map((v) => Un(t, v, i, l.get(v.person_id))), d = (p, v) => v.length ? o`<div class="label list-label">${p}</div><div class="list">${c(v)}</div>` : h, u = !s.length && !a.length && !r.length;
+const an = (t, e) => (t.contact_status.days_since_contact ?? 1 / 0) - (e.contact_status.days_since_contact ?? 1 / 0), Ya = 10;
+function Wa(t) {
+  const { people: e, reminders: n, today: i } = $(t), { due: s, upcoming: a, someday: r } = Is(n), l = new Map(e.map((p) => [p.id, p])), c = (p) => p.map((v) => Un(t, v, i, l.get(v.person_id))), d = (p, v) => v.length ? o`<div class="label list-label">${p}</div><div class="list">${c(v)}</div>` : h, u = !s.length && !a.length && !r.length;
   return o`<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px 2px 0">
       <div class="label list-label" style="font-size:12px">Reminders</div>
       <a class="pill" href=${f.newReminderAny()}>Add reminder</a>
     </div>
     ${u ? o`<div class="empty">No reminders.</div>` : h}
-    ${d("Due", s)} ${d("Upcoming", a.slice(0, qa))}
+    ${d("Due", s)} ${d("Upcoming", a.slice(0, Ya))}
     ${r.length ? o`<details class="someday">
           <summary class="label list-label">Someday · ${r.length}</summary>
           <div class="list">${c(r)}</div>
         </details>` : h}`;
 }
-function Te(t) {
+function Re(t) {
   const e = $(t).people.filter((s) => s.close_friend), n = e.filter((s) => s.contact_status.urgency === "overdue").sort(an), i = e.filter((s) => s.contact_status.urgency === "due_soon").sort(an);
   return {
     title: "Reach out",
     back: !1,
     actions: [],
     body: o`<div class="page">
-      ${Ka(t)}
+      ${Wa(t)}
       <div class="reach-card">
         <div class="mono accent" style="font-size:10px">CLOSE FRIEND ROTATION · ~6WK CADENCE</div>
-        <div class="h-serif" style="font-size:17px;margin-top:6px">${Oe(n.length, "person", "people")} overdue</div>
+        <div class="h-serif" style="font-size:17px;margin-top:6px">${pe(n.length, "person", "people")} overdue</div>
       </div>
       ${n.length ? o`<div class="label list-label">Overdue</div>
             <div class="list">${n.map((s) => sn(s, !0))}</div>` : h}
@@ -2878,18 +2885,18 @@ function Te(t) {
     </div>`
   };
 }
-function Ya(t, e) {
+function Ja(t, e) {
   const n = $(t);
   switch (e.name) {
     case "reminderNewAny": {
       const i = f.newReminderAny();
-      return { ...Te(t), overlay: xe(t, { key: "reminder:new:any", path: i, closeTo: f.reachOut(), person: null, locked: !1, interaction: null, existing: null }) };
+      return { ...Re(t), overlay: ke(t, { key: "reminder:new:any", path: i, closeTo: f.reachOut(), person: null, locked: !1, interaction: null, existing: null }) };
     }
     case "reminderNew": {
       const i = Nt(t, e.personId, null), s = n.people.find((r) => r.id === e.personId);
       if (!s) return i;
       const a = f.newReminder(s.id);
-      return { ...i, overlay: xe(t, { key: `reminder:new:person:${s.id}`, path: a, closeTo: f.person(s.id), person: s, locked: !0, interaction: null, existing: null }) };
+      return { ...i, overlay: ke(t, { key: `reminder:new:person:${s.id}`, path: a, closeTo: f.person(s.id), person: s, locked: !0, interaction: null, existing: null }) };
     }
     case "interactionReminderNew": {
       const i = zn(t, e.interactionId, null), s = n.interactions.find((l) => l.id === e.interactionId);
@@ -2897,21 +2904,21 @@ function Ya(t, e) {
       const a = Ue(s, n.people)[0] ?? null, r = f.newInteractionReminder(s.id);
       return {
         ...i,
-        overlay: xe(t, { key: `reminder:new:interaction:${s.id}`, path: r, closeTo: f.interaction(s.id), person: a, locked: !1, interaction: s, existing: null })
+        overlay: ke(t, { key: `reminder:new:interaction:${s.id}`, path: r, closeTo: f.interaction(s.id), person: a, locked: !1, interaction: s, existing: null })
       };
     }
     case "reminder": {
       const i = n.reminders.find((l) => l.id === e.id);
-      if (!i) return t.isArriving(e.id) ? pe : G("reminder");
+      if (!i) return t.isArriving(e.id) ? fe : G("reminder");
       const s = n.people.find((l) => l.id === i.person_id) ?? null, a = i.interaction_id ? n.interactions.find((l) => l.id === i.interaction_id) ?? null : null, r = { key: `edit:reminder:${i.id}`, path: f.reminder(i.id), closeTo: f.reachOut(), person: s, locked: !0, interaction: a, existing: i };
-      return i.state === "done" || i.done_at ? { ...Te(t), overlay: Wa(t, r, i) } : { ...Te(t), overlay: xe(t, r) };
+      return i.state === "done" || i.done_at ? { ...Re(t), overlay: Xa(t, r, i) } : { ...Re(t), overlay: ke(t, r) };
     }
   }
 }
 const W = (t) => `confirm-delete:reminder:${t}`;
-function xe(t, e) {
+function ke(t, e) {
   const n = $(t), { key: i, path: s, existing: a, interaction: r } = e, l = t.drafts.open(i, s, () => ({
-    ...a ? Os(a) : In(),
+    ...a ? Us(a) : In(),
     person: e.person?.id ?? a?.person_id ?? ""
   })), c = e.locked ? e.person : n.people.find((m) => m.id === l.person) ?? null, d = () => {
     t.drafts.drop(i), O(e.closeTo);
@@ -2939,7 +2946,7 @@ function xe(t, e) {
             ${e.locked ? o`<div class="field">
                   <span>Person</span>
                   ${c ? o`<div style="display:flex;align-items:center;gap:10px">${C(c.name, c.photo_url, 26)} ${c.name}</div>` : o`<div class="muted">No longer in Hearth</div>`}
-                </div>` : me(t, {
+                </div>` : ge(t, {
     id: "reminder-person",
     label: "Person",
     path: s,
@@ -2964,7 +2971,7 @@ function xe(t, e) {
     </div>
     ${a && t.drafts.get(W(a.id)) ? ai(t, a, c, d) : h}`;
 }
-function Wa(t, e, n) {
+function Xa(t, e, n) {
   const { path: i, person: s, interaction: a } = e, r = () => {
     t.drafts.drop(W(n.id)), O(e.closeTo);
   }, l = $(t).today, c = n.repeat_every && n.repeat_unit ? ` · ${At(n.repeat_every, n.repeat_unit)}` : "";
@@ -3012,50 +3019,50 @@ function ai(t, e, n, i) {
     }
   });
 }
-const Ja = [
+const Za = [
   ["people", "People"],
   ["households", "Households"],
   ["groups", "Groups"]
 ], rn = (t, e) => e === "" || t.toLocaleLowerCase().includes(e.toLocaleLowerCase());
-function Xa(t) {
+function Qa(t) {
   const e = D(t);
   return o`<a class="row" href=${f.household(t.id)}>
     ${C(e, t.photo_url)}
     <span class="main"><div class="name ${Z(t) ? "" : "muted"}">${e}</div></span>
-    <span class="meta">${Oe(t.member_ids.length, "member")}</span>
+    <span class="meta">${pe(t.member_ids.length, "member")}</span>
   </a>`;
 }
-function Za(t) {
+function er(t) {
   return o`<a class="row" href=${f.group(t.id)}>
     ${C(t.name, t.photo_url)}
     <span class="main">
       <div class="name">${t.name}</div>
       ${t.description ? o`<div class="sub">${t.description}</div>` : h}
     </span>
-    <span class="meta">${Oe(t.member_ids.length, "member")}</span>
+    <span class="meta">${pe(t.member_ids.length, "member")}</span>
   </a>`;
 }
-function Qa(t) {
+function tr(t) {
   const { people: e, households: n, groups: i, relationships: s } = $(t), a = t.search.text.trim();
   switch (t.search.chip) {
     case "people": {
       const r = Ct(a, e, s);
       return o`${r.direct.map((l) => tt(l))}
-      ${r.connected.length ? o`${is("Connected")} ${r.connected.map((l) => tt(l.person, l.reason))}` : h}
+      ${r.connected.length ? o`${as("Connected")} ${r.connected.map((l) => tt(l.person, l.reason))}` : h}
       ${r.direct.length + r.connected.length === 0 ? o`<div class="empty">No one matches “${a}”.</div>` : h}`;
     }
     case "households":
-      return n.map((r) => ({ h: r, name: D(r) })).filter(({ name: r }) => rn(r, a)).sort((r, l) => L(r.name, l.name)).map(({ h: r }) => Xa(r));
+      return n.map((r) => ({ h: r, name: D(r) })).filter(({ name: r }) => rn(r, a)).sort((r, l) => L(r.name, l.name)).map(({ h: r }) => Qa(r));
     case "groups":
-      return i.filter((r) => rn(r.name, a)).sort((r, l) => L(r.name, l.name)).map(Za);
+      return i.filter((r) => rn(r.name, a)).sort((r, l) => L(r.name, l.name)).map(er);
   }
 }
-function er(t) {
+function nr(t) {
   if (t === "people") return h;
   const [e, n] = t === "households" ? ["New household", f.newHousehold()] : ["New group", f.newGroup()];
   return o`<div style="padding:0 16px 8px"><a class="btn secondary new-record" style="display:inline-flex;align-items:center" href=${n}>${e}</a></div>`;
 }
-function tr(t) {
+function ir(t) {
   const { text: e, chip: n } = t.search;
   return {
     title: null,
@@ -3075,7 +3082,7 @@ function tr(t) {
         />
       </div>
       <div class="pills" style="padding:8px 16px">
-        ${Ja.map(
+        ${Za.map(
       ([i, s]) => o`<button
             class="pill mono ${n === i ? "on" : ""}"
             aria-pressed=${n === i ? "true" : "false"}
@@ -3085,12 +3092,12 @@ function tr(t) {
           </button>`
     )}
       </div>
-      ${er(n)}
-      <div class="list">${Qa(t)}</div>
+      ${nr(n)}
+      <div class="list">${tr(t)}</div>
     </div>`
   };
 }
-const nr = new URL(import.meta.url).searchParams.get("v"), ir = [
+const sr = new URL(import.meta.url).searchParams.get("v"), ar = [
   {
     kind: "birthdays",
     id: "notify-birthdays",
@@ -3106,7 +3113,7 @@ const nr = new URL(import.meta.url).searchParams.get("v"), ir = [
   // No time: each reminder notifies when it comes due.
   { kind: "reminders", id: "notify-reminders", label: "Reminders", help: "A notification when a reminder you set comes due." }
 ];
-function sr(t) {
+function rr(t) {
   const { status: e, loadError: n, testing: i } = t.notifications;
   if (!e)
     return o`<div class="card" style="padding:13px">
@@ -3117,7 +3124,7 @@ function sr(t) {
     ${s ? o`<div class="muted" id="notify-no-phone" role="status" style="font-size:12.5px">
           No phone is set up for notifications. Install the Home Assistant Companion app and sign in as yourself.
         </div>` : h}
-    ${ir.map(({ kind: a, id: r, label: l, help: c }) => {
+    ${ar.map(({ kind: a, id: r, label: l, help: c }) => {
     const d = e.settings[a];
     return o`<div style="display:grid;gap:6px">
         <label class="check">
@@ -3154,17 +3161,17 @@ function sr(t) {
     </button>
   </div>`;
 }
-const ar = 8, ke = "me-picker";
-function rr(t) {
-  const { people: e, relationships: n, me_person_id: i } = $(t), s = i ? e.find((u) => u.id === i) : void 0, a = t.drafts.get(ke)?.query ?? null, r = () => t.drafts.drop(ke), l = async (u) => {
+const or = 8, Ce = "me-picker";
+function lr(t) {
+  const { people: e, relationships: n, me_person_id: i } = $(t), s = i ? e.find((u) => u.id === i) : void 0, a = t.drafts.get(Ce)?.query ?? null, r = () => t.drafts.drop(Ce), l = async (u) => {
     await t.setMe(u) && r();
   }, c = o`<div style="display:flex;align-items:center;gap:12px">
     ${s ? o`${C(s.name, s.photo_url, 36)}<span style="flex:1;font-weight:600">${s.name}</span>` : o`<span class="muted" style="flex:1">Not set</span>`}
-    ${a === null ? o`<button class="btn secondary" @click=${() => t.drafts.put(ke, f.settings(), { query: "" })}>Change</button>
+    ${a === null ? o`<button class="btn secondary" @click=${() => t.drafts.put(Ce, f.settings(), { query: "" })}>Change</button>
           ${s ? o`<button class="btn secondary" ?disabled=${t.busy} @click=${() => l(null)}>Clear</button>` : h}` : h}
   </div>`;
   if (a === null) return o`<div class="card" style="padding:13px">${c}</div>`;
-  const d = Ct(a.trim(), e, n).direct.slice(0, ar);
+  const d = Ct(a.trim(), e, n).direct.slice(0, or);
   return o`<div class="card" style="padding:13px;display:grid;gap:10px">
     ${c}
     <input
@@ -3175,7 +3182,7 @@ function rr(t) {
       aria-label="Search people"
       autocomplete="off"
       .value=${k(a)}
-      @input=${(u) => t.drafts.patch(ke, { query: u.target.value })}
+      @input=${(u) => t.drafts.patch(Ce, { query: u.target.value })}
     />
     <div class="list">
       ${d.length ? d.map(
@@ -3187,7 +3194,7 @@ function rr(t) {
     <button class="btn secondary" @click=${r}>Cancel</button>
   </div>`;
 }
-function or(t) {
+function cr(t) {
   switch (t.reason) {
     case "local_changes":
       return "Your Hearth has changes made here since the last import. Importing replaces everything in it.";
@@ -3203,23 +3210,23 @@ function or(t) {
       return "That file couldn't be read as a Hearth bundle.";
   }
 }
-const Pe = "confirm-import";
-function lr(t, e) {
+const Ie = "confirm-import";
+function dr(t, e) {
   return M({
     title: `Import ${e.name}?`,
     lines: ["Everything in your Hearth is replaced by what's in this file."],
     confirmLabel: "Import",
     busy: t.busy,
-    onCancel: () => t.drafts.drop(Pe),
+    onCancel: () => t.drafts.drop(Ie),
     onConfirm: () => {
-      t.drafts.drop(Pe), t.importBundle(e, !1);
+      t.drafts.drop(Ie), t.importBundle(e, !1);
     }
   });
 }
-function cr(t) {
+function hr(t) {
   const e = t.importState, n = e.kind === "uploading", i = (s) => {
     const a = s.target, r = a.files?.[0];
-    a.value = "", r && t.drafts.put(Pe, f.settings(), { file: r });
+    a.value = "", r && t.drafts.put(Ie, f.settings(), { file: r });
   };
   return o`<div class="card" style="padding:13px;display:grid;gap:10px">
     <div class="muted" style="font-size:12.5px">Replaces everything in your Hearth with a Hearth export (.zip).</div>
@@ -3234,7 +3241,7 @@ function cr(t) {
     ${n ? o`<div class="notice" role="status" style="margin:0">Uploading and importing…</div>` : h}
     ${e.kind === "done" ? o`<div class="notice" role="status" style="margin:0">${e.summary}</div>` : h}
     ${e.kind === "refused" ? o`<div role="alert" style="display:grid;gap:8px">
-          <div>${or(e)}</div>
+          <div>${cr(e)}</div>
           ${e.reason === "invalid" && e.problems.length ? o`<ul class="muted" style="margin:0;padding-left:18px;font-size:12.5px">
                 ${e.problems.map((s) => o`<li>${s}</li>`)}
               </ul>` : h}
@@ -3245,19 +3252,19 @@ function cr(t) {
         </div>` : h}
   </div>`;
 }
-function dr(t) {
-  const e = t.drafts.get(Pe);
+function ur(t) {
+  const e = t.drafts.get(Ie);
   return {
-    overlay: e ? lr(t, e.file) : Ca(t),
+    overlay: e ? dr(t, e.file) : Sa(t),
     title: "Settings",
     back: !0,
     actions: [],
     body: o`<div class="page">
       <div class="label" style="padding:16px 20px 8px">This is me</div>
-      ${rr(t)}
+      ${lr(t)}
 
       <div class="label" style="padding:0 20px 8px">Notifications</div>
-      ${sr(t)}
+      ${rr(t)}
 
       <div class="label" style="padding:0 20px 8px">Export</div>
       <div class="card" style="padding:13px;display:grid;gap:10px">
@@ -3266,58 +3273,58 @@ function dr(t) {
       </div>
 
       <div class="label" style="padding:0 20px 8px">Import</div>
-      ${cr(t)}
+      ${hr(t)}
 
       <div class="label" style="padding:0 20px 8px">Google Contacts</div>
-      ${ka(t)}
+      ${Aa(t)}
 
       <div class="label" style="padding:0 20px 8px">About</div>
-      <div class="card" style="padding:13px">Version ${nr ?? "unknown"}</div>
+      <div class="card" style="padding:13px">Version ${sr ?? "unknown"}</div>
     </div>`
   };
 }
-const hr = "https://claude.ai/new", ur = "Offline. Showing what was last loaded; changes are paused.";
-function pr(t, e) {
+const pr = "https://claude.ai/new", fr = "Offline. Showing what was last loaded; changes are paused.";
+function mr(t, e) {
   switch (e.name) {
     case "home":
-      return vs(t);
-    case "search":
-      return tr(t);
-    case "reachOut":
-      return Te(t);
-    case "add":
-      return rs(t);
-    case "birthdays":
-      return ys(t);
-    case "interactions":
       return bs(t);
+    case "search":
+      return ir(t);
+    case "reachOut":
+      return Re(t);
+    case "add":
+      return ls(t);
+    case "birthdays":
+      return $s(t);
+    case "interactions":
+      return _s(t);
     case "settings":
-      return dr(t);
+      return ur(t);
     case "person":
       return Nt(t, e.id, e.sheet);
     case "personEdit":
-      return Ga(t, e.id);
+      return Ba(t, e.id);
     case "relationship":
-      return Ba(t, e.personId, e.relId);
+      return Va(t, e.personId, e.relId);
     case "household":
-      return la(t, e.id);
+      return da(t, e.id);
     case "householdNew":
-      return Qs(t);
+      return ta(t);
     case "householdEdit":
-      return oa(t, e.id);
-    case "group":
       return ca(t, e.id);
+    case "group":
+      return ha(t, e.id);
     case "groupNew":
-      return Ys(t);
+      return Js(t);
     case "groupEdit":
-      return Xs(t, e.id);
+      return Qs(t, e.id);
     case "interaction":
       return zn(t, e.id, e.sheet);
     case "reminder":
     case "reminderNewAny":
     case "reminderNew":
     case "interactionReminderNew":
-      return Ya(t, e);
+      return Ja(t, e);
   }
 }
 const on = [
@@ -3326,12 +3333,12 @@ const on = [
   { tab: "reachOut", href: f.reachOut(), icon: w.bell, label: "Reach out" },
   { tab: "add", href: f.add(), icon: w.plusCircle, label: "Add" }
 ];
-function fr(t) {
+function gr(t) {
   const e = (n) => o`<a href=${n.href} class=${t === n.tab ? "active" : ""} aria-label=${n.label} title=${n.label}
       aria-current=${t === n.tab ? "page" : "false"}>${n.icon}</a>`;
   return o`<nav class="tabbar">
     ${on.slice(0, 2).map(e)}
-    <a href=${hr} target="_blank" rel="noopener noreferrer" aria-label="Talk to Claude" title="Talk to Claude">${w.mic}</a>
+    <a href=${pr} target="_blank" rel="noopener noreferrer" aria-label="Talk to Claude" title="Talk to Claude">${w.mic}</a>
     ${on.slice(2).map(e)}
   </nav>`;
 }
@@ -3341,7 +3348,7 @@ function ri() {
 function oi(t) {
   return t ? o`<div class="toast" role="status">${t}</div>` : h;
 }
-function mr(t, e) {
+function vr(t, e) {
   const n = e.narrow || t.back || t.title || t.actions.length;
   return o`<div class="shell">
     ${n ? o`<header class="topbar">
@@ -3350,15 +3357,15 @@ function mr(t, e) {
                 ${w.back}
               </button>` : h}
           <span class="title">${t.title ?? ""}</span>
-          ${t.actions.map(ns)}
+          ${t.actions.map(ss)}
           <button class="icon-btn muted" aria-label="Refresh" title="Refresh" ?disabled=${e.refreshing} @click=${e.onRefresh}>
             ${w.refresh}
           </button>
         </header>` : h}
     <main class="content" id="content">
-      ${e.store.offline ? o`<div class="notice" role="status">${ur}</div>` : h} ${t.body}
+      ${e.store.offline ? o`<div class="notice" role="status">${fr}</div>` : h} ${t.body}
     </main>
-    ${fr(e.lastTab)} ${t.overlay ?? h} ${oi(e.toast)}
+    ${gr(e.lastTab)} ${t.overlay ?? h} ${oi(e.toast)}
   </div>`;
 }
 function K(t, e) {
@@ -3369,11 +3376,11 @@ function K(t, e) {
   </div>`;
 }
 const ln = (t) => t.length > 1 ? t.replace(/\/+$/, "") : t;
-function gr(t, e) {
+function yr(t, e) {
   const n = ln(t), i = ln(e);
   return n === i || n.startsWith(`${i}/`);
 }
-class vr {
+class br {
   /** `onChange` is called after every change made by a user action (put, patch, drop). */
   constructor(e = () => {
   }) {
@@ -3410,13 +3417,13 @@ class vr {
   }
   /** The route is now `path`: every draft whose form path it isn't on is dropped. Called before drawing. */
   leaveTo(e) {
-    for (const [n, i] of this.entries) gr(e, i.path) || this.entries.delete(n);
+    for (const [n, i] of this.entries) yr(e, i.path) || this.entries.delete(n);
   }
 }
-const yr = {
+const $r = {
   person: ["address", "school"],
   household: ["address"]
-}, li = (t, e) => yr[t]?.includes(e) ?? !1;
+}, li = (t, e) => $r[t]?.includes(e) ?? !1;
 function ci(t, e) {
   switch (e) {
     case "person":
@@ -3436,7 +3443,7 @@ function ci(t, e) {
 function We(t, e, n) {
   return ci(t, e).find((i) => i.id === n);
 }
-function br(t, e) {
+function _r(t, e) {
   return ["person", "household", "contact_group", "relationship", "interaction", "reminder"].some((i) => ci(t, i).some((s) => s.id === e));
 }
 const ut = (t, e) => t === e || typeof t == "object" && typeof e == "object" && JSON.stringify(t) === JSON.stringify(e);
@@ -3476,15 +3483,15 @@ const di = "You're offline. Changes are paused.", Ze = "Still saving…", ft = "
 function hn(t) {
   return t.reminders && t.reminder_units ? t : { ...t, reminders: t.reminders ?? [], reminder_units: t.reminder_units ?? [] };
 }
-const $r = 250, _r = 3500, un = [2e3, 5e3, 1e4], wr = 1e4;
-class xr {
+const wr = 250, xr = 3500, un = [2e3, 5e3, 1e4], kr = 1e4;
+class Cr {
   constructor(e, n, i, s, a) {
-    this.api = e, this.conn = n, this.userId = i, this.storage = s, this.onChange = a, this.phase = { kind: "loading" }, this.snapshot = null, this.entryId = null, this.offline = !1, this.lastError = null, this.createError = null, this.creating = !1, this.retrying = !1, this.search = { text: "", chip: "people" }, this.drafts = new vr(() => this.onChange()), this.busy = !1, this.shrinkingPhoto = !1, this.importState = { kind: "idle" }, this.google = { status: null, loadError: null, preview: null, lastSync: null, working: null }, this.notifications = { status: null, loadError: null, testing: !1 }, this.toast = null, this.writeError = null, this.subscription = null, this.connEpoch = 0, this.timer = null, this.retryTimer = null, this.retryAttempt = 0, this.generation = 0, this.stopped = !1, this.startRun = null, this.retryRun = null, this.toastTimer = null, this.fetchSeq = 0, this.arriving = null, this.pendingMembers = /* @__PURE__ */ new Map(), this.arrivingTimer = null, this.pendingFavorites = /* @__PURE__ */ new Map(), this.onSettings = !1, this.onDisconnected = () => {
+    this.api = e, this.conn = n, this.userId = i, this.storage = s, this.onChange = a, this.phase = { kind: "loading" }, this.snapshot = null, this.entryId = null, this.offline = !1, this.lastError = null, this.createError = null, this.creating = !1, this.retrying = !1, this.search = { text: "", chip: "people" }, this.drafts = new br(() => this.onChange()), this.busy = !1, this.shrinkingPhoto = !1, this.importState = { kind: "idle" }, this.google = { status: null, loadError: null, preview: null, lastSync: null, working: null }, this.notifications = { status: null, loadError: null, testing: !1 }, this.toast = null, this.writeError = null, this.subscription = null, this.connEpoch = 0, this.timer = null, this.retryTimer = null, this.retryAttempt = 0, this.generation = 0, this.stopped = !1, this.startRun = null, this.retryRun = null, this.toastTimer = null, this.fetchSeq = 0, this.arriving = null, this.pendingMembers = /* @__PURE__ */ new Map(), this.arrivingTimer = null, this.pendingFavorites = /* @__PURE__ */ new Map(), this.onSettings = !1, this.onDisconnected = () => {
       this.connEpoch++, this.subscription = null, this.offline = !0, this.onChange();
     }, this.onReady = () => {
       this.connEpoch++, this.retryAttempt = 0, this.load();
     }, this.onVisibilityChange = () => {
-      document.visibilityState !== "visible" || this.offline || !this.snapshot || kr(/* @__PURE__ */ new Date()) !== this.snapshot.today && this.refresh();
+      document.visibilityState !== "visible" || this.offline || !this.snapshot || Ar(/* @__PURE__ */ new Date()) !== this.snapshot.today && this.refresh();
     };
   }
   get cacheKey() {
@@ -3534,7 +3541,7 @@ class xr {
   showToast(e) {
     this.toastTimer && clearTimeout(this.toastTimer), this.toast = e, this.onChange(), this.toastTimer = setTimeout(() => {
       this.toastTimer = null, this.toast = null, this.onChange();
-    }, _r);
+    }, xr);
   }
   // ---- Writes ----
   // Each waits for the server, then relies on the subscription's change notice to re-fetch the
@@ -3547,7 +3554,7 @@ class xr {
     try {
       await this.api.update("person", e.id, { favorite: n }), this.pendingFavorites.delete(e.id);
     } catch (i) {
-      this.pendingFavorites.delete(e.id), this.patchFavorite(e.id, e.favorite), this.showToast(Ce(i));
+      this.pendingFavorites.delete(e.id), this.patchFavorite(e.id, e.favorite), this.showToast(Ae(i));
     }
   }
   async addInteraction(e) {
@@ -3682,7 +3689,7 @@ class xr {
   markArriving(e) {
     this.stopArriving(), this.arriving = { id: e, afterSeq: this.fetchSeq }, this.arrivingTimer = setTimeout(() => {
       this.arrivingTimer = null, this.arriving?.id === e && (this.arriving = null, this.onChange());
-    }, wr), this.onChange();
+    }, kr), this.onChange();
   }
   stopArriving() {
     this.arrivingTimer && clearTimeout(this.arrivingTimer), this.arrivingTimer = null, this.arriving = null;
@@ -3714,8 +3721,8 @@ class xr {
       const i = await this.api.importBundle(e, n);
       return this.importState = { kind: "done", summary: i.summary }, !0;
     } catch (i) {
-      const s = i instanceof S ? i : null, a = s?.code ?? "unknown_error";
-      return a === "local_changes" || a === "cutover_confirmed" || a === "invalid" || a === "too_large" || a === "bad_request" || a === "no_crm" ? this.importState = { kind: "refused", reason: a, message: s?.message ?? a, problems: s?.problems ?? [], file: e } : (this.importState = { kind: "idle" }, this.showToast(Ce(i, "Couldn't import"))), !1;
+      const s = i instanceof E ? i : null, a = s?.code ?? "unknown_error";
+      return a === "local_changes" || a === "cutover_confirmed" || a === "invalid" || a === "too_large" || a === "bad_request" || a === "no_crm" ? this.importState = { kind: "refused", reason: a, message: s?.message ?? a, problems: s?.problems ?? [], file: e } : (this.importState = { kind: "idle" }, this.showToast(Ae(i, "Couldn't import"))), !1;
     } finally {
       this.busy = !1, this.onChange();
     }
@@ -3734,7 +3741,7 @@ class xr {
       this.notifications = { ...this.notifications, status: n, loadError: null };
     } catch (n) {
       if (e !== this.generation) return;
-      n instanceof S && n.code === "offline" ? this.offline = !0 : this.notifications = { ...this.notifications, loadError: U(n) };
+      n instanceof E && n.code === "offline" ? this.offline = !0 : this.notifications = { ...this.notifications, loadError: U(n) };
     }
     this.onChange();
   }
@@ -3761,7 +3768,7 @@ class xr {
       this.google = { ...this.google, status: n, loadError: null };
     } catch (n) {
       if (e !== this.generation) return;
-      n instanceof S && n.code === "offline" ? this.offline = !0 : this.google = { ...this.google, loadError: U(n) };
+      n instanceof E && n.code === "offline" ? this.offline = !0 : this.google = { ...this.google, loadError: U(n) };
     }
     this.onChange();
   }
@@ -3788,7 +3795,7 @@ class xr {
       a = await n();
     } catch (r) {
       if (s !== this.generation) return !1;
-      this.showToast(Ce(r, i));
+      this.showToast(Ae(r, i));
     }
     return s !== this.generation || (this.google = e === "preview" ? { ...this.google, working: null, preview: a ?? this.google.preview } : { ...this.google, working: null, lastSync: a ?? this.google.lastSync, preview: a ? null : this.google.preview }, this.onChange(), await this.loadGoogle()), a !== null;
   }
@@ -3809,8 +3816,8 @@ class xr {
     try {
       return { value: await e() };
     } catch (i) {
-      const s = i instanceof S ? i : null;
-      return n.ifGone && s?.code === "not_found" ? (this.showToast(ft), await this.refresh(), { value: n.ifGone() }) : (this.writeError = s, this.showToast(Ce(i, n.failure)), null);
+      const s = i instanceof E ? i : null;
+      return n.ifGone && s?.code === "not_found" ? (this.showToast(ft), await this.refresh(), { value: n.ifGone() }) : (this.writeError = s, this.showToast(Ae(i, n.failure)), null);
     } finally {
       this.busy = !1, this.onChange();
     }
@@ -3830,14 +3837,14 @@ class xr {
       this.accept(i, n);
     } catch (n) {
       if (e !== this.generation) return;
-      const i = n instanceof S ? n : null;
+      const i = n instanceof E ? n : null;
       if (i?.code === "offline")
         this.offline = !0;
       else if (i?.code === "no_crm" || i?.code === "crm_not_loaded") {
         await this.load();
         return;
       } else {
-        this.lastError = i ?? new S("unknown_error", U(n)), this.showToast(`Couldn't refresh: ${this.lastError.message}`);
+        this.lastError = i ?? new E("unknown_error", U(n)), this.showToast(`Couldn't refresh: ${this.lastError.message}`);
         return;
       }
     }
@@ -3896,7 +3903,7 @@ class xr {
   /** `seq` is the fetch's number from fetchSeq, taken when the request started. */
   accept(e, n) {
     const i = hn(e), s = this.arriving;
-    s && (n > s.afterSeq || br(i, s.id)) && this.stopArriving();
+    s && (n > s.afterSeq || _r(i, s.id)) && this.stopArriving();
     const a = this.pendingFavorites.size ? {
       ...i,
       people: i.people.map(
@@ -3949,7 +3956,7 @@ class xr {
   scheduleRefresh() {
     this.stopped || (this.timer && clearTimeout(this.timer), this.timer = setTimeout(() => {
       this.timer = null, this.refresh();
-    }, $r));
+    }, wr));
   }
   async dropSubscription() {
     const e = this.subscription;
@@ -3960,12 +3967,12 @@ class xr {
       }
   }
 }
-function kr(t) {
+function Ar(t) {
   const e = (n) => String(n).padStart(2, "0");
   return `${t.getFullYear()}-${e(t.getMonth() + 1)}-${e(t.getDate())}`;
 }
-function Ce(t, e = "Couldn't save") {
-  switch (t instanceof S ? t.code : null) {
+function Ae(t, e = "Couldn't save") {
+  switch (t instanceof E ? t.code : null) {
     case "offline":
       return di;
     case "backup_in_progress":
@@ -3988,11 +3995,11 @@ function Ce(t, e = "Couldn't save") {
 function U(t) {
   return t instanceof Error ? t.message : String(t);
 }
-const Cr = ':host{--bg: var(--primary-background-color, #fafafa);--surface: var(--card-background-color, var(--ha-card-background, #ffffff));--text: var(--primary-text-color, #212121);--text-2: var(--secondary-text-color, #727272);--border: var(--divider-color, rgba(0, 0, 0, .12));--accent: var(--primary-color, #03a9f4);--on-accent: var(--text-primary-color, #ffffff);--accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);--hover: color-mix(in srgb, var(--text) 6%, transparent);--thread: var(--divider-color, rgba(0, 0, 0, .12));--danger: var(--error-color, #db4437);--warning: var(--warning-color, #ffa600);--scrim: var(--mdc-dialog-scrim-color, rgba(0, 0, 0, .32));--sans: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));--serif: var(--sans);--mono: var(--ha-font-family-code, ui-monospace, "SF Mono", Menlo, Consolas, monospace);--tabbar: 56px;position:relative;display:flex;flex-direction:column;height:100dvh;box-sizing:border-box;padding:var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) var(--safe-area-content-inset-right, var(--safe-area-inset-right, env(safe-area-inset-right, 0px))) 0 var(--safe-area-content-inset-left, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));background:var(--bg);color:var(--text);font:14px/1.4 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}*{box-sizing:border-box}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}input,textarea{font:inherit;color:var(--text)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.shell{display:flex;flex-direction:column;flex:1;min-height:0}.topbar{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 8px;border-bottom:1px solid var(--border);background:var(--bg);flex:none}.topbar .title{flex:1;font:600 16px var(--serif);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:10px;color:var(--text)}.icon-btn:hover{background:var(--hover)}.icon-btn.accent{color:var(--accent)}.icon-btn.muted{color:var(--text-2)}.icon-btn[disabled]{opacity:.4;cursor:default}.icon-btn svg{width:20px;height:20px}.content{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px;position:relative}.content.status{padding-bottom:calc(24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}.page{max-width:640px;margin:0 auto}.tabbar{flex:none;display:flex;height:calc(var(--tabbar) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));padding-bottom:var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));border-top:1px solid var(--border);background:var(--bg)}.tabbar a,.tabbar button{flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-2)}.tabbar .active{color:var(--accent)}.tabbar svg{width:22px;height:22px}.h-serif{font-family:var(--serif);font-weight:600}.mono{font-family:var(--mono)}.label{font:500 10.5px var(--mono);color:var(--text-2);letter-spacing:.02em;text-transform:uppercase}.muted{color:var(--text-2)}.accent{color:var(--accent)}.danger{color:var(--danger)}.warning{color:var(--warning)}.section{margin:16px 0 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px 6px}.section-head h2{margin:0;font:600 17px var(--serif)}.section-head a,.section-head button{font:600 12px var(--sans);color:var(--accent)}.list{background:var(--surface)}.row{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:56px;border-bottom:1px solid var(--border);width:100%;text-align:left}.row:last-child{border-bottom:0}.row:hover{background:var(--hover)}.row .main{flex:1;min-width:0}.row .name{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .sub{font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .meta{font:500 10.5px var(--mono);color:var(--text-2);flex:none}.row .star{color:var(--accent);display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px}svg{display:block;width:100%;height:100%}.list-label{padding:10px 16px 4px}.empty{padding:24px 16px;color:var(--text-2);text-align:center}.avatar{flex:none;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-family:var(--serif);font-weight:600;position:relative}.avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.avatar img.broken{display:none}.stack{display:inline-flex;flex:none}.stack .avatar{box-shadow:0 0 0 2px var(--surface)}.card{background:var(--surface);border-radius:14px;margin:0 16px 18px;padding:10px 13px}.reach-card{margin:16px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--thread);border-radius:999px;font-size:10.5px;color:var(--accent)}.chips{display:flex;flex-wrap:wrap;gap:6px}.pills{display:flex;gap:7px;overflow-x:auto;padding:4px 0}.pill{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--surface);color:var(--text-2);font:500 11.5px var(--sans)}.pill.on{background:var(--accent);color:var(--on-accent)}.pill.mono{font:500 11px var(--mono)}.pill.mono.on{background:var(--text);color:var(--bg)}.form{padding:8px 16px;display:grid;gap:16px}.field{display:grid;gap:6px}.field>span{font:500 10.5px var(--mono);color:var(--text-2);text-transform:uppercase}.input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px}.input:focus{border-color:var(--accent);outline:none}textarea.input{min-height:110px;resize:vertical}.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--accent)}.btn{min-height:44px;padding:0 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600}.btn[disabled]{opacity:.4;cursor:default}.btn.danger{background:var(--danger);color:var(--on-accent)}.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--thread)}.highlight .input{border-color:var(--warning);box-shadow:0 0 0 1px var(--warning)}.field-error{color:var(--danger);font-size:12px}.input[aria-invalid=true]{border-color:var(--danger)}select.input{appearance:auto}.chip-remove{margin-left:2px;min-width:24px;min-height:24px;color:var(--text-2);font-size:14px}.person-picker .chip{color:var(--text)}.photo-picker{display:grid;justify-items:center;gap:10px;padding:8px 0}.photo-picker .actions{display:flex;gap:8px}.file-btn{display:inline-flex;align-items:center;cursor:pointer;position:relative}.file-btn[aria-disabled=true]{opacity:.4;cursor:default}.file-btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}.photo-tap{border-radius:50%}.file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.banner{margin:8px 16px;padding:8px 12px;border-radius:12px;background:var(--danger);color:var(--on-accent);font:500 11px var(--mono)}.notice{margin:8px 16px;padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--text);font:500 11px var(--mono)}.center{min-height:60vh;display:grid;place-items:center;text-align:center;padding:24px}.spinner{width:22px;height:22px;border:2px solid var(--thread);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}.sheet-backdrop{position:absolute;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.sheet{background:var(--bg);width:100%;max-width:640px;max-height:100%;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.sheet .sheet-body{overflow-y:auto;padding-bottom:calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}.dialog{background:var(--surface);border-radius:16px;padding:20px;margin:auto 16px;max-width:360px;width:100%;display:grid;gap:14px;text-align:center}.dialog .actions{display:flex;gap:8px;justify-content:center}.toast{position:absolute;left:50%;transform:translate(-50%);bottom:calc(var(--tabbar) + 16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px 16px;border-radius:12px;z-index:20;font-size:13px;box-shadow:0 2px 8px var(--scrim)}.actions-row{display:flex;gap:8px;padding:0 20px 18px}.action{width:54px;height:38px;border-radius:12px;background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center}.action svg{width:17px;height:17px}.action.primary{background:var(--accent);color:var(--on-accent)}';
+const Sr = ':host{--bg: var(--primary-background-color, #fafafa);--surface: var(--card-background-color, var(--ha-card-background, #ffffff));--text: var(--primary-text-color, #212121);--text-2: var(--secondary-text-color, #727272);--border: var(--divider-color, rgba(0, 0, 0, .12));--accent: var(--primary-color, #03a9f4);--on-accent: var(--text-primary-color, #ffffff);--accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);--hover: color-mix(in srgb, var(--text) 6%, transparent);--thread: var(--divider-color, rgba(0, 0, 0, .12));--danger: var(--error-color, #db4437);--warning: var(--warning-color, #ffa600);--scrim: var(--mdc-dialog-scrim-color, rgba(0, 0, 0, .32));--sans: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));--serif: var(--sans);--mono: var(--ha-font-family-code, ui-monospace, "SF Mono", Menlo, Consolas, monospace);--tabbar: 56px;position:relative;display:flex;flex-direction:column;height:100dvh;box-sizing:border-box;padding:var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) var(--safe-area-content-inset-right, var(--safe-area-inset-right, env(safe-area-inset-right, 0px))) 0 var(--safe-area-content-inset-left, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));background:var(--bg);color:var(--text);font:14px/1.4 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}*{box-sizing:border-box}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}input,textarea{font:inherit;color:var(--text)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.shell{display:flex;flex-direction:column;flex:1;min-height:0}.topbar{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 8px;border-bottom:1px solid var(--border);background:var(--bg);flex:none}.topbar .title{flex:1;font:600 16px var(--serif);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:10px;color:var(--text)}.icon-btn:hover{background:var(--hover)}.icon-btn.accent{color:var(--accent)}.icon-btn.muted{color:var(--text-2)}.icon-btn[disabled]{opacity:.4;cursor:default}.icon-btn svg{width:20px;height:20px}.content{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px;position:relative}.content.status{padding-bottom:calc(24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}.page{max-width:640px;margin:0 auto}.tabbar{flex:none;display:flex;height:calc(var(--tabbar) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));padding-bottom:var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));border-top:1px solid var(--border);background:var(--bg)}.tabbar a,.tabbar button{flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-2)}.tabbar .active{color:var(--accent)}.tabbar svg{width:22px;height:22px}.h-serif{font-family:var(--serif);font-weight:600}.mono{font-family:var(--mono)}.label{font:500 10.5px var(--mono);color:var(--text-2);letter-spacing:.02em;text-transform:uppercase}.muted{color:var(--text-2)}.accent{color:var(--accent)}.danger{color:var(--danger)}.warning{color:var(--warning)}.section{margin:16px 0 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px 6px}.section-head h2{margin:0;font:600 17px var(--serif)}.section-head a,.section-head button{font:600 12px var(--sans);color:var(--accent)}.list{background:var(--surface)}.row{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:56px;border-bottom:1px solid var(--border);width:100%;text-align:left}.row:last-child{border-bottom:0}.row:hover{background:var(--hover)}.row .main{flex:1;min-width:0}.row .name{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .sub{font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .meta{font:500 10.5px var(--mono);color:var(--text-2);flex:none}.row .star{color:var(--accent);display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px}svg{display:block;width:100%;height:100%}.list-label{padding:10px 16px 4px}.empty{padding:24px 16px;color:var(--text-2);text-align:center}.avatar{flex:none;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-family:var(--serif);font-weight:600;position:relative}.avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.avatar img.broken{display:none}.stack{display:inline-flex;flex:none}.stack .avatar{box-shadow:0 0 0 2px var(--surface)}.card{background:var(--surface);border-radius:14px;margin:0 16px 18px;padding:10px 13px}.reach-card{margin:16px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--thread);border-radius:999px;font-size:10.5px;color:var(--accent)}.chips{display:flex;flex-wrap:wrap;gap:6px}.pills{display:flex;gap:7px;overflow-x:auto;padding:4px 0}.pill{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--surface);color:var(--text-2);font:500 11.5px var(--sans)}.pill.on{background:var(--accent);color:var(--on-accent)}.pill.mono{font:500 11px var(--mono)}.pill.mono.on{background:var(--text);color:var(--bg)}.form{padding:8px 16px;display:grid;gap:16px}.field{display:grid;gap:6px}.field>span{font:500 10.5px var(--mono);color:var(--text-2);text-transform:uppercase}.input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px}.input:focus{border-color:var(--accent);outline:none}textarea.input{min-height:110px;resize:vertical}.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--accent)}.btn{min-height:44px;padding:0 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600}.btn[disabled]{opacity:.4;cursor:default}.btn.danger{background:var(--danger);color:var(--on-accent)}.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--thread)}.highlight .input{border-color:var(--warning);box-shadow:0 0 0 1px var(--warning)}.field-error{color:var(--danger);font-size:12px}.input[aria-invalid=true]{border-color:var(--danger)}select.input{appearance:auto}.chip-remove{margin-left:2px;min-width:24px;min-height:24px;color:var(--text-2);font-size:14px}.person-picker .chip{color:var(--text)}.photo-picker{display:grid;justify-items:center;gap:10px;padding:8px 0}.photo-picker .actions{display:flex;gap:8px}.file-btn{display:inline-flex;align-items:center;cursor:pointer;position:relative}.file-btn[aria-disabled=true]{opacity:.4;cursor:default}.file-btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}.photo-tap{border-radius:50%}.file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.banner{margin:8px 16px;padding:8px 12px;border-radius:12px;background:var(--danger);color:var(--on-accent);font:500 11px var(--mono)}.notice{margin:8px 16px;padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--text);font:500 11px var(--mono)}.center{min-height:60vh;display:grid;place-items:center;text-align:center;padding:24px}.spinner{width:22px;height:22px;border:2px solid var(--thread);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}.sheet-backdrop{position:absolute;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.sheet{background:var(--bg);width:100%;max-width:640px;max-height:100%;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.sheet .sheet-body{overflow-y:auto;padding-bottom:calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}.dialog{background:var(--surface);border-radius:16px;padding:20px;margin:auto 16px;max-width:360px;width:100%;display:grid;gap:14px;text-align:center}.dialog .actions{display:flex;gap:8px;justify-content:center}.toast{position:absolute;left:50%;transform:translate(-50%);bottom:calc(var(--tabbar) + 16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px 16px;border-radius:12px;z-index:20;font-size:13px;box-shadow:0 2px 8px var(--scrim)}.actions-row{display:flex;gap:8px;padding:0 20px 18px}.action{width:54px;height:38px;border-radius:12px;background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center}.action svg{width:17px;height:17px}.action.primary{background:var(--accent);color:var(--on-accent)}';
 function pn() {
   return o`<div class="center"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>`;
 }
-function Ar(t) {
+function Er(t) {
   return o`<div class="center">
     <div style="max-width:420px">
       <div class="h-serif" style="font-size:21px;margin-bottom:12px">Start your Hearth</div>
@@ -4004,7 +4011,7 @@ function Ar(t) {
     </div>
   </div>`;
 }
-function Er(t) {
+function Tr(t) {
   return o`<div class="center">
     <div style="max-width:420px">
       <p>Your Hearth didn't load. Check Settings → Devices &amp; services → Hearth.</p>
@@ -4017,7 +4024,7 @@ function hi(t) {
     ${t.retrying ? "Retrying…" : "Retry"}
   </button>`;
 }
-function Sr(t, e) {
+function Rr(t, e) {
   return o`<div class="center">
     <div style="max-width:420px">
       <p>${e}</p>
@@ -4025,7 +4032,7 @@ function Sr(t, e) {
     </div>
   </div>`;
 }
-function Tr(t) {
+function Nr(t) {
   const e = t instanceof Error ? `${t.name}: ${t.message}` : String(t);
   return o`<div class="center">
     <div style="max-width:460px">
@@ -4035,18 +4042,18 @@ function Tr(t) {
     </div>
   </div>`;
 }
-var Rr = Object.defineProperty, ge = (t, e, n, i) => {
+var Mr = Object.defineProperty, ve = (t, e, n, i) => {
   for (var s = void 0, a = t.length - 1, r; a >= 0; a--)
     (r = t[a]) && (s = r(e, n, s) || s);
-  return s && Rr(e, n, s), s;
+  return s && Mr(e, n, s), s;
 };
-function Nr(t, e) {
+function Pr(t, e) {
   return t?.user?.id !== e?.user?.id || t?.connection !== e?.connection;
 }
-function Mr(t, e) {
+function Ir(t, e) {
   return t?.path !== e?.path || t?.prefix !== e?.prefix;
 }
-function Pr() {
+function Dr() {
   try {
     return window.localStorage;
   } catch {
@@ -4073,7 +4080,7 @@ class te extends ae {
     };
   }
   static {
-    this.styles = mn(Cr);
+    this.styles = mn(Sr);
   }
   createRenderRoot() {
     const e = super.createRenderRoot();
@@ -4103,11 +4110,11 @@ class te extends ae {
   syncStore() {
     const e = this.isConnected ? this.hass?.user?.id ?? null : null;
     if (e === this.storeUserId || (this.dropStore(), !e || !this.hass)) return;
-    const n = new xr(
+    const n = new Cr(
       new zi(this.hass.connection, () => this.hass?.auth),
       this.hass.connection,
       e,
-      Pr(),
+      Dr(),
       () => this.onStoreChange(n)
     );
     this.store = n, this.storeUserId = e, n.start();
@@ -4127,39 +4134,39 @@ class te extends ae {
         case "loading":
           return K(pn(), n);
         case "noCrm":
-          return K(Ar(e), n);
-        case "notLoaded":
           return K(Er(e), n);
+        case "notLoaded":
+          return K(Tr(e), n);
         case "error":
-          return K(Sr(e, i.message), n);
+          return K(Rr(e, i.message), n);
         case "ready": {
           const s = { ...n, store: e, lastTab: this.lastTab, refreshing: this.refreshing, onRefresh: this.onRefresh };
-          return mr(pr(e, this.currentRoute), s);
+          return vr(mr(e, this.currentRoute), s);
         }
       }
     } catch (i) {
-      return console.error(i), K(Tr(i), n);
+      return console.error(i), K(Nr(i), n);
     }
   }
 }
-ge([
-  ue({ attribute: !1, hasChanged: Nr })
+ve([
+  ue({ attribute: !1, hasChanged: Pr })
 ], te.prototype, "hass");
-ge([
+ve([
   ue({ type: Boolean })
 ], te.prototype, "narrow");
-ge([
-  ue({ attribute: !1, hasChanged: Mr })
+ve([
+  ue({ attribute: !1, hasChanged: Ir })
 ], te.prototype, "route");
-ge([
+ve([
   ue({ attribute: !1 })
 ], te.prototype, "panel");
-ge([
+ve([
   Hi()
 ], te.prototype, "refreshing");
 customElements.get("hearth-panel") || customElements.define("hearth-panel", te);
 export {
   te as HearthPanel,
-  nr as PANEL_VERSION,
-  Nr as hassChanged
+  sr as PANEL_VERSION,
+  Pr as hassChanged
 };
