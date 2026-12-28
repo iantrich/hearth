@@ -167,6 +167,39 @@ describe("edit a person", () => {
     expect(writes()[0].changes).toEqual({ birthday: null, birth_year_unknown: false });
   });
 
+  it("sets, edits, validates and clears a year-only birthday", async () => {
+    const { el, writes } = await mount("/person/p4/edit", { "hearth_crm/update": () => ({}) }, samSnapshot);
+    check(el, "birth_date_unknown", true);
+    await settle(el);
+    expect(field(el, "birthday").type).toBe("number");
+    expect(field(el, "birth_year_unknown")).toBeNull();
+    type(el, "birthday", "202");
+    await settle(el);
+    expect(button(el, "Save", "#content")!.disabled).toBe(true);
+    expect(root(el).querySelector('[data-error-for="birthday"]')?.textContent).toContain("4-digit year");
+
+    type(el, "birthday", "2020");
+    await settle(el);
+    expect(button(el, "Save", "#content")!.disabled).toBe(false);
+    await save(el);
+    expect(writes()[0].changes).toEqual({ birthday: "2020-01-01", birth_date_unknown: true });
+
+    document.body.innerHTML = "";
+    const existing = () => {
+      const s = samSnapshot();
+      s.people[3] = { ...s.people[3], birthday: "2020-01-01", birth_date_unknown: true };
+      return s;
+    };
+    const edit = await mount("/person/p4/edit", { "hearth_crm/update": () => ({}) }, existing);
+    expect(field(edit.el, "birth_date_unknown").checked).toBe(true);
+    expect(field(edit.el, "birthday").type).toBe("number");
+    expect(field(edit.el, "birthday").value).toBe("2020");
+    type(edit.el, "birthday", "");
+    await settle(edit.el);
+    await save(edit.el);
+    expect(edit.writes()[0].changes).toEqual({ birthday: null, birth_date_unknown: false });
+  });
+
   it("moving to a new household creates it then sets household_id", async () => {
     const { el, writes } = await mount(
       "/person/p4/edit",

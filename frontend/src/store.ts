@@ -48,6 +48,7 @@ export interface NewPerson {
   how_i_know_them: string | null;
   birthday: string | null; // YYYY-MM-DD
   birth_year_unknown: boolean;
+  birth_date_unknown?: boolean;
   /** Put the new person straight into this household. */
   household_id?: string;
 }
@@ -396,6 +397,7 @@ export class Store {
     if (draft.birthday?.trim()) {
       fields.birthday = draft.birthday;
       if (draft.birth_year_unknown) fields.birth_year_unknown = true;
+      else if (draft.birth_date_unknown) fields.birth_date_unknown = true;
     }
     return (await this.save("person", null, fields))?.id ?? null;
   }

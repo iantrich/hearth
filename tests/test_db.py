@@ -81,6 +81,26 @@ def test_a_database_made_before_hide_from_list_was_dropped_still_works(tmp_path)
     conn.close()
 
 
+def test_a_database_made_before_birth_date_unknown_migrates_on_open(tmp_path):
+    path = tmp_path / "pre_birth_date_unknown.sqlite"
+    conn = open_database(path)
+    repo = CRMRepository(conn)
+    repo.replace_all(sample_data(), source="import")
+    conn.execute("ALTER TABLE person DROP COLUMN birth_date_unknown")
+    conn.close()
+
+    conn = open_database(path)
+    repo = CRMRepository(conn)
+    snap = repo.snapshot()
+    assert snap == sample_data()
+    assert all(p.birth_date_unknown is False for p in snap.people)
+    # New writes can store birth_date_unknown=True after migration.
+    kid = replace(snap.people[3], birthday=snap.people[0].birthday, birth_date_unknown=True)
+    repo.update("person", kid, source="panel")
+    assert repo.get("person", kid.id).birth_date_unknown is True
+    conn.close()
+
+
 def test_reopen_keeps_schema_version(tmp_path):
     path = tmp_path / "db.sqlite"
     conn = open_database(path)

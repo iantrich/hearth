@@ -39,6 +39,8 @@ export interface Person {
   notes: string | null;
   birthday: string | null; // YYYY-MM-DD
   birth_year_unknown: boolean;
+  // Absent from a snapshot saved by an older Hearth.
+  birth_date_unknown?: boolean;
   favorite: boolean;
   close_friend: boolean;
   website: string | null;

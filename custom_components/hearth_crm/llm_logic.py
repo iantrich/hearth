@@ -14,6 +14,8 @@ from difflib import SequenceMatcher
 
 
 _UNKNOWN_YEAR = 2000  # A leap year, so "02-29" parses.
+_MIN_BIRTH_YEAR = 1800
+_MAX_BIRTH_YEAR = 2100
 _TOKEN_RATIO = 0.8
 _NAME_RATIO = 0.85
 _MIN_PREFIX = 3
@@ -277,18 +279,24 @@ def find_relationship(snapshot: dict, person_id: str, other_id: str, type: str) 
     return None
 
 
-def parse_birthday(text: str) -> tuple[date, bool]:
-    """``YYYY-MM-DD``, or ``MM-DD`` when the year is unknown (returned as year 2000)."""
+def parse_birthday(text: str) -> tuple[date, bool, bool]:
+    """``YYYY-MM-DD``, ``MM-DD`` when the year is unknown (year 2000), or ``YYYY`` when only the
+    birth year is known (Jan 1). Returns ``(birthday, birth_year_unknown, birth_date_unknown)``."""
     raw = text.strip()
     try:
         if re.fullmatch(r"\d{2}-\d{2}", raw):
-            return date.fromisoformat(f"{_UNKNOWN_YEAR}-{raw}"), True
+            return date.fromisoformat(f"{_UNKNOWN_YEAR}-{raw}"), True, False
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
-            return date.fromisoformat(raw), False
+            return date.fromisoformat(raw), False, False
+        if re.fullmatch(r"\d{4}", raw):
+            year = int(raw)
+            if _MIN_BIRTH_YEAR <= year <= _MAX_BIRTH_YEAR:
+                return date(year, 1, 1), False, True
     except ValueError:
         pass
     raise ValueError(
-        f"Birthday {text!r} is not valid. Use YYYY-MM-DD, or MM-DD when the year is unknown."
+        f"Birthday {text!r} is not valid. Use YYYY-MM-DD, MM-DD when the year is unknown, "
+        "or YYYY when only the year is known."
     )
 
 

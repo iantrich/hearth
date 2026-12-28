@@ -65,8 +65,8 @@ _PERSON_FIELDS: dict[str, tuple[str, Any]] = {
         str,
     ),
     "birthday": (
-        "Birthday as YYYY-MM-DD, or MM-DD when the year is unknown (e.g. '02-29'). Never guess "
-        "a year.",
+        "Birthday as YYYY-MM-DD, MM-DD when the year is unknown (e.g. '02-29'), or YYYY when "
+        "only the year is known (e.g. '2018'). Never guess a year or date.",
         str,
     ),
     "favorite": ("Mark as a favorite.", bool),
@@ -116,14 +116,16 @@ def _person_changes(args: dict[str, Any]) -> dict:
         raw = args["birthday"].strip()
         if raw:
             try:
-                birthday, year_unknown = parse_birthday(raw)
+                birthday, year_unknown, date_unknown = parse_birthday(raw)
             except ValueError as err:
                 raise ToolError(f"birthday: {err} Nothing was changed.") from None
             changes["birthday"] = birthday.isoformat()
             changes["birth_year_unknown"] = year_unknown
+            changes["birth_date_unknown"] = date_unknown
         else:
             changes["birthday"] = None
             changes["birth_year_unknown"] = False
+            changes["birth_date_unknown"] = False
     return changes
 
 
@@ -173,7 +175,7 @@ class CreatePersonTool(HearthTool):
         "refuses and lists them; ask the user whether it is one of them, and only call again "
         "with confirm_new=true once the user says this is someone new. Set how_i_know_them "
         "when the connection to the user is known. If the birth year is unknown, pass the "
-        "birthday as MM-DD. Add family links with the relationship tools and households with the "
+        "birthday as MM-DD; if only the birth year is known, pass YYYY. Add family links with the relationship tools and households with the "
         "household tools afterwards."
     )
     parameters = probatio.Schema(

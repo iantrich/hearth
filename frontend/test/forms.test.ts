@@ -228,6 +228,41 @@ describe("fields", () => {
     expect(store.drafts.get(key)).toEqual({ birthday: "", birth_year_unknown: false });
   });
 
+  it("year only switches to a year input, carries over a known year and hides year unknown", async () => {
+    const { store } = await readyStore();
+    const key = "edit:p4";
+    store.drafts.open(key, "/hearth/person/p4/edit", () => ({
+      birthday: "1990-06-02", birth_year_unknown: false, birth_date_unknown: false,
+    }));
+    const renderField = () => draw(dateField(bindDraft(store, key), "birthday", "Birthday", "birth_year_unknown", "birth_date_unknown"));
+    let host = renderField();
+    expect(host.querySelector<HTMLInputElement>('[name="birthday"]')!.type).toBe("date");
+    const yearOnly = host.querySelector<HTMLInputElement>('[name="birth_date_unknown"]')!;
+    yearOnly.checked = true;
+    yearOnly.dispatchEvent(new Event("change"));
+    expect(store.drafts.get(key)).toEqual({ birthday: "1990", birth_year_unknown: false, birth_date_unknown: true });
+
+    document.body.innerHTML = "";
+    host = renderField();
+    expect(host.querySelector<HTMLInputElement>('[name="birthday"]')!.type).toBe("number");
+    expect(host.querySelector('[name="birth_year_unknown"]')).toBeNull();
+
+    // Unchecking switches back to a blank date input.
+    const uncheck = host.querySelector<HTMLInputElement>('[name="birth_date_unknown"]')!;
+    uncheck.checked = false;
+    uncheck.dispatchEvent(new Event("change"));
+    expect(store.drafts.get(key)).toEqual({ birthday: "", birth_year_unknown: false, birth_date_unknown: false });
+
+    // Switching to year only when year was unknown clears the placeholder year instead of copying it.
+    store.drafts.patch(key, { birthday: "2000-06-02", birth_year_unknown: true, birth_date_unknown: false });
+    document.body.innerHTML = "";
+    host = renderField();
+    const checkFromUnknown = host.querySelector<HTMLInputElement>('[name="birth_date_unknown"]')!;
+    checkFromUnknown.checked = true;
+    checkFromUnknown.dispatchEvent(new Event("change"));
+    expect(store.drafts.get(key)).toEqual({ birthday: "", birth_year_unknown: false, birth_date_unknown: true });
+  });
+
   it("fieldError matches the field and its parts", () => {
     const err = Object.assign(new Error("address.lat: out of range"), { code: "invalid", field: "address.lat" });
     expect(fieldError(err as never, "address")).toBe("out of range");

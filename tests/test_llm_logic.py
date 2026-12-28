@@ -209,6 +209,7 @@ def test_upcoming_uses_the_snapshots_days_until():
         person("p4", "Di Kid", birthday=date(2014, 6, 18)),
         person("p5", "Ed Far", birthday=date(1990, 12, 1)),
         person("p6", "Flo None"),
+        person("p7", "Gus YearOnly", birthday=date(2020, 6, 15), birth_date_unknown=True),
     ]
     s = snap(people)
     result = upcoming(s)
@@ -236,9 +237,10 @@ def test_find_relationship_matches_either_orientation():
 
 
 def test_parse_birthday_forms_and_errors():
-    assert parse_birthday("1990-03-04") == (date(1990, 3, 4), False)
-    assert parse_birthday("03-04") == (date(2000, 3, 4), True)
-    assert parse_birthday("02-29") == (date(2000, 2, 29), True)
-    for bad in ("tomorrow", "13-40", "1990-02-30", "", "19900304", "1990-W10-1", "0304"):
-        with pytest.raises(ValueError, match=r"YYYY-MM-DD.*MM-DD"):
+    assert parse_birthday("1990-03-04") == (date(1990, 3, 4), False, False)
+    assert parse_birthday("03-04") == (date(2000, 3, 4), True, False)
+    assert parse_birthday("02-29") == (date(2000, 2, 29), True, False)
+    assert parse_birthday("2020") == (date(2020, 1, 1), False, True)
+    for bad in ("tomorrow", "13-40", "1990-02-30", "", "19900304", "1990-W10-1", "0304", "1799", "2101"):
+        with pytest.raises(ValueError, match=r"YYYY-MM-DD.*MM-DD.*YYYY"):
             parse_birthday(bad)

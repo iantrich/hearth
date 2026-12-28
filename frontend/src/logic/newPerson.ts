@@ -8,4 +8,5 @@ export const nameOnly = (name: string): NewPerson => ({
   how_i_know_them: null,
   birthday: null,
   birth_year_unknown: false,
+  birth_date_unknown: false,
 });

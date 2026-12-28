@@ -57,7 +57,7 @@ To correct a logged interaction use `hearth_crm__update_interaction`. To remove 
 1. Search and confirm it's someone new (rule 1).
 2. Call `hearth_crm__create_person` with the name and whatever else is known:
    - **how_i_know_them**: set it whenever the connection to the user is known ("College roommate", "Neighbor on Elm St").
-   - **birthday**: `YYYY-MM-DD`, or `MM-DD` when the year is unknown. Never guess a year.
+   - **birthday**: `YYYY-MM-DD`, `MM-DD` when the year is unknown, or `YYYY` when only the birth year is known. Never guess a year or date.
    - **address**: free text, such as "12 Elm St, Springfield".
    - **notes**: the user's own manual notes about the person. Don't write your own summaries there; what you write about the relationship goes in the relationship summary (`hearth_crm__set_relationship_summary`), and what happened at a meetup goes in an interaction.
 3. Add relationships, a household and any chaining (below).

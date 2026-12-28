@@ -183,6 +183,31 @@ def test_rename_changes_household_name_in_snapshot(svc):
     assert [h["name"] for h in snap["households"]] == ["The Examples"]
 
 
+def test_birth_date_unknown_round_trip_and_mutual_exclusion(svc):
+    kid = svc.create(
+        "person",
+        {"name": "Kid Example", "birthday": "2020-01-01", "birth_date_unknown": True},
+        "panel",
+    )
+    assert kid["birth_date_unknown"] is True
+    assert kid["birth_year_unknown"] is False
+    with pytest.raises(InvalidInput) as err:
+        svc.update("person", kid["id"], {"birth_year_unknown": True}, "panel")
+    assert err.value.field == "birth_date_unknown"
+    with pytest.raises(InvalidInput) as err:
+        svc.create(
+            "person",
+            {
+                "name": "Bad Example",
+                "birthday": "2020-01-01",
+                "birth_year_unknown": True,
+                "birth_date_unknown": True,
+            },
+            "panel",
+        )
+    assert err.value.field == "birth_date_unknown"
+
+
 def test_set_photo_resizes_and_stores_jpeg(svc, tmp_path):
     svc.create("person", {"name": "A"}, "panel")
 

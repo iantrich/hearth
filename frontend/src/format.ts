@@ -19,10 +19,20 @@ export const formatMonthDayYear = (day: string) => monthDayYear.format(asUtc(day
 // "October 14, 2026"
 export const formatLongDate = (day: string) => longDate.format(asUtc(day));
 
-// "Oct 7" for a birthday with an unknown year, otherwise "Oct 7, 1987 - 39", as the iOS person
-// screen shows it. `age` is the snapshot's; without one the age is left off.
-export function birthLine(birthday: string, birthYearUnknown: boolean, age: number | null): string {
+// "Oct 7" for a birthday with an unknown year, "2020 - ~6" when only the year is known,
+// otherwise "Oct 7, 1987 - 39", as the iOS person screen shows it. `age` is the snapshot's;
+// without one the age is left off.
+export function birthLine(
+  birthday: string,
+  birthYearUnknown: boolean,
+  age: number | null,
+  birthDateUnknown = false,
+): string {
   if (birthYearUnknown) return formatMonthDay(birthday);
+  if (birthDateUnknown) {
+    const year = birthday.slice(0, 4);
+    return age === null ? year : `${year} - ~${age}`;
+  }
   const line = `${formatMonthDay(birthday)}, ${birthday.slice(0, 4)}`;
   return age === null ? line : `${line} - ${age}`;
 }
