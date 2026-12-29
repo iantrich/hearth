@@ -12,6 +12,8 @@ describe("format", () => {
     expect(birthLine("1987-10-07", false, 39)).toBe("Oct 7, 1987 - 39");
     expect(birthLine("0001-10-07", true, null)).toBe("Oct 7");
     expect(birthLine("1987-10-07", false, null)).toBe("Oct 7, 1987");
+    expect(birthLine("2020-01-01", false, 6, true)).toBe("2020 - ~6");
+    expect(birthLine("2020-01-01", false, null, true)).toBe("2020");
   });
 
   it("labels countdowns, initials and counts", () => {

@@ -36,6 +36,7 @@ class Person:
     notes: str | None = None
     birthday: date | None = None
     birth_year_unknown: bool = False
+    birth_date_unknown: bool = False
     favorite: bool = False
     close_friend: bool = False
     website: str | None = None

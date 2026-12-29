@@ -88,7 +88,7 @@ def upcoming_birthdays(
 ) -> list[UpcomingBirthday]:
     result: list[UpcomingBirthday] = []
     for person in people:
-        if person.birthday is None:
+        if person.birthday is None or person.birth_date_unknown:
             continue
         days = days_until_birthday(person.birthday, today)
         if within_days is not None and days > within_days:
@@ -175,13 +175,18 @@ def build_snapshot(
             "urgency": status.urgency,
         }
         row["days_until_birthday"] = (
-            days_until_birthday(person.birthday, today) if person.birthday else None
-        )
-        row["age"] = (
-            age_on(person.birthday, today)
-            if person.birthday and not person.birth_year_unknown
+            days_until_birthday(person.birthday, today)
+            if person.birthday and not person.birth_date_unknown
             else None
         )
+        if person.birthday and not person.birth_year_unknown:
+            row["age"] = (
+                today.year - person.birthday.year
+                if person.birth_date_unknown
+                else age_on(person.birthday, today)
+            )
+        else:
+            row["age"] = None
         row["message_stats"] = dict((message_stats or {}).get(person.id, EMPTY_STATS))
         household = names.get(person.household_id) if person.household_id else None
         row["household_name"] = household.name if household else None

@@ -118,31 +118,86 @@ export function placeField(b: Binding, name: string, label: string): TemplateRes
   return textField(b, name, label, { maxlength: 1000 });
 }
 
+export const BIRTH_YEAR_ERROR = "Enter a 4-digit year (1800–2100).";
+
+export function isValidBirthYear(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!/^\d{4}$/.test(trimmed)) return false;
+  const year = Number(trimmed);
+  return year >= 1800 && year <= 2100;
+}
+
 /**
- * A date; blank means none. With `yearUnknownName`, a "Year unknown" box shows once a date is
- * set (a birthday whose year isn't known).
+ * A date; blank means none. With `dateUnknownName`, a "Year only" box switches the date picker
+ * to a 4-digit year input. With `yearUnknownName`, a "Year unknown" box shows once a full date
+ * is set (a birthday whose year isn't known).
  */
-export function dateField(b: Binding, name: string, label: string, yearUnknownName?: string): TemplateResult {
+export function dateField(
+  b: Binding,
+  name: string,
+  label: string,
+  yearUnknownName?: string,
+  dateUnknownName?: string,
+): TemplateResult {
   const value = text(b, name);
+  const yearOnly = Boolean(dateUnknownName && b.get(dateUnknownName) === true);
   return html`<label class="field">
       <span>${label}</span>
-      <input
-        id=${idFor(name)}
-        name=${name}
-        class="input"
-        type="date"
-        aria-invalid=${b.error(name) ? "true" : "false"}
-        .value=${live(value)}
-        @input=${(e: Event) => {
-          const next = inputValue(e);
-          b.set(name, next);
-          // "Year unknown" hides with the date, so it mustn't stay set behind it.
-          if (yearUnknownName && !next) b.set(yearUnknownName, false);
-        }}
-      />
+      ${yearOnly
+        ? html`<input
+            id=${idFor(name)}
+            name=${name}
+            class="input"
+            type="number"
+            inputmode="numeric"
+            min="1800"
+            max="2100"
+            step="1"
+            placeholder="YYYY"
+            aria-invalid=${b.error(name) ? "true" : "false"}
+            .value=${live(value)}
+            @input=${(e: Event) => b.set(name, inputValue(e))}
+          />`
+        : html`<input
+            id=${idFor(name)}
+            name=${name}
+            class="input"
+            type="date"
+            aria-invalid=${b.error(name) ? "true" : "false"}
+            .value=${live(value)}
+            @input=${(e: Event) => {
+              const next = inputValue(e);
+              b.set(name, next);
+              // "Year unknown" hides with the date, so it mustn't stay set behind it.
+              if (yearUnknownName && !next) b.set(yearUnknownName, false);
+            }}
+          />`}
       ${errorSlot(b, name)}
     </label>
-    ${yearUnknownName && value ? toggleField(b, yearUnknownName, "Year unknown") : nothing}`;
+    ${dateUnknownName
+      ? html`<label class="check">
+          <input
+            id=${idFor(dateUnknownName)}
+            name=${dateUnknownName}
+            type="checkbox"
+            .checked=${live(yearOnly)}
+            @change=${(e: Event) => {
+              const checked = (e.target as HTMLInputElement).checked;
+              const wasYearUnknown = Boolean(yearUnknownName && b.get(yearUnknownName) === true);
+              b.set(dateUnknownName, checked);
+              if (checked) {
+                if (yearUnknownName) b.set(yearUnknownName, false);
+                const year = !wasYearUnknown && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.slice(0, 4) : "";
+                b.set(name, year);
+              } else {
+                b.set(name, "");
+              }
+            }}
+          />
+          Year only
+        </label>`
+      : nothing}
+    ${yearUnknownName && value && !yearOnly ? toggleField(b, yearUnknownName, "Year unknown") : nothing}`;
 }
 
 export function toggleField(b: Binding, name: string, label: string): TemplateResult {

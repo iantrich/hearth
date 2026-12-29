@@ -284,7 +284,7 @@ Hearth is developed against Home Assistant 2026.10.2 with a pinned version of `p
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install homeassistant==2026.10.2 pytest-homeassistant-custom-component==0.13.373 home-assistant-frontend==20260930.4 mcp==1.28.1 aiohttp_sse==2.2.0 anyio==4.14.2 hassil==3.12.1 home-assistant-intents==2026.10.6 gazetteer-matcher==1.1.0
+.venv/bin/pip install homeassistant==2026.10.2 pytest-homeassistant-custom-component==0.13.373 home-assistant-frontend==20260930.4 habluetooth==7.1.2 mcp==1.28.1 aiohttp_sse==2.2.0 anyio==4.14.2 hassil==3.12.1 home-assistant-intents==2026.10.6 gazetteer-matcher==1.1.0
 .venv/bin/pytest -p no:anyio
 ```
 

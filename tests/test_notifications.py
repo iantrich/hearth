@@ -86,6 +86,11 @@ def test_birthday_without_a_known_year_leaves_the_age_out():
     assert note.message == "Today is Roy Example's birthday!"
 
 
+def test_year_only_birthday_never_notifies():
+    people = [person("p1", "Kid Example", birthday=date(2020, 1, 1), birth_date_unknown=True)]
+    assert birthday_notifications(people, date(2026, 1, 1)) == []
+
+
 def test_a_first_birthday_is_one_year_old():
     [note] = birthday_notifications([person("p1", "Kit Example", birthday=date(2025, 6, 15))], TODAY)
     assert note.message.endswith("They are turning 1 year old.")

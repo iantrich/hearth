@@ -724,6 +724,10 @@ class HearthService:
         elif kind == "person":
             if entity.household_id is not None and self._repo.get("household", entity.household_id) is None:
                 raise InvalidInput("household_id", "household does not exist")
+            if entity.birth_year_unknown and entity.birth_date_unknown:
+                raise InvalidInput(
+                    "birth_date_unknown", "cannot be set when birth_year_unknown is true"
+                )
         elif kind == "contact_group" and members is not None:
             for person_id in members:
                 if not self._person_exists(person_id):

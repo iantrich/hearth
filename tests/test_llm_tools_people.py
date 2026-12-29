@@ -132,10 +132,16 @@ async def test_create_person_accepts_month_day_birthdays_as_year_unknown(hass, c
     user, _, entry = crm
     saved = await run(hass, user, "create_person", name="Leap Daybaby", birthday="02-29")
     assert saved["birthday"] == "2000-02-29" and saved["birth_year_unknown"] is True
-    assert saved["age"] is None
+    assert saved["birth_date_unknown"] is False and saved["age"] is None
+    year_only = await run(hass, user, "create_person", name="Year Onlykid", birthday="2020")
+    assert year_only["birthday"] == "2020-01-01"
+    assert year_only["birth_year_unknown"] is False and year_only["birth_date_unknown"] is True
+    assert year_only["age"] == dt_util.now().date().year - 2020
+    assert year_only["days_until_birthday"] is None
     full = await run(hass, user, "create_person", name="Known Yearling", birthday="1990-07-04")
     assert full["birthday"] == "1990-07-04" and full["birth_year_unknown"] is False
-    with pytest.raises(ToolError, match="Use YYYY-MM-DD, or MM-DD") as err:
+    assert full["birth_date_unknown"] is False
+    with pytest.raises(ToolError, match="Use YYYY-MM-DD, MM-DD") as err:
         await run(hass, user, "create_person", name="Bad Dateperson", birthday="July 4")
     assert "Nothing was changed" in str(err.value)
     assert await people_named(hass, entry, "Bad Dateperson") == []
@@ -190,6 +196,11 @@ async def test_update_person_empty_string_clears_a_field(hass, crm):
     )
     assert cleared["email"] is None and cleared["address"] is None
     assert cleared["birthday"] is None and cleared["birth_year_unknown"] is False
+    assert cleared["birth_date_unknown"] is False
+    year_set = await run(hass, user, "update_person", person_id=ids["wren"], birthday="2019")
+    assert year_set["birthday"] == "2019-01-01" and year_set["birth_date_unknown"] is True
+    year_cleared = await run(hass, user, "update_person", person_id=ids["wren"], birthday="")
+    assert year_cleared["birthday"] is None and year_cleared["birth_date_unknown"] is False
     with pytest.raises(ToolError, match="Nothing to change"):
         await run(hass, user, "update_person", person_id=ids["wren"])
     with pytest.raises(ToolError, match="^name: must not be blank"):

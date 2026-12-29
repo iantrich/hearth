@@ -97,6 +97,17 @@ def test_turning_is_none_when_year_unknown():
     assert upcoming_birthdays(people, T)[0].turning is None
 
 
+def test_year_only_birthday_computes_approximate_age_and_is_excluded_from_upcoming():
+    kid = p("k", "Kid", date(2020, 1, 1), birth_date_unknown=True)
+    assert upcoming_birthdays([kid], date(2026, 1, 1)) == []
+    assert upcoming_birthdays([kid], T) == []
+    snap = build_snapshot(CRMData(people=[kid]), me_person_id=None, today=date(2026, 1, 1))
+    row = snap["people"][0]
+    assert row["age"] == 6
+    assert row["days_until_birthday"] is None
+    assert row["birth_date_unknown"] is True
+
+
 def test_snapshot_is_json_serializable_and_carries_derived_fields(sample):
     snap = build_snapshot(sample, me_person_id="p1", today=date(2026, 3, 1))
     json.dumps(snap, allow_nan=False)

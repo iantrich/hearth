@@ -7,8 +7,10 @@ import { html, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { confirmDialog } from "../forms/confirm";
 import {
+  BIRTH_YEAR_ERROR,
   bindDraft,
   dateField,
+  isValidBirthYear,
   multilineField,
   placeField,
   selectField,
@@ -40,6 +42,7 @@ type PersonForm = Record<(typeof TEXT_FIELDS)[number], string> &
   Record<(typeof FLAGS)[number], boolean> & {
     birthday: string;
     birth_year_unknown: boolean;
+    birth_date_unknown: boolean;
     address: string;
     school: string;
     /** A household id, "" for none, or NEW_HOUSEHOLD. */
@@ -58,12 +61,14 @@ function groupsOf(snapshot: Snapshot, personId: string): string[] {
 
 function initialForm(person: Person, snapshot: Snapshot): PersonForm {
   const text = Object.fromEntries(TEXT_FIELDS.map((name) => [name, person[name] ?? ""])) as Record<(typeof TEXT_FIELDS)[number], string>;
+  const dateUnknown = Boolean(person.birth_date_unknown);
   return {
     ...text,
     favorite: person.favorite,
     close_friend: person.close_friend,
-    birthday: person.birthday ?? "",
+    birthday: person.birthday ? (dateUnknown ? person.birthday.slice(0, 4) : person.birthday) : "",
     birth_year_unknown: person.birth_year_unknown,
+    birth_date_unknown: dateUnknown,
     address: person.address?.formatted ?? "",
     school: person.school?.formatted ?? "",
     household_id: person.household_id ?? "",
@@ -77,9 +82,18 @@ function personFields(form: PersonForm, householdId: string | null): Fields {
   const fields: Fields = {};
   for (const name of TEXT_FIELDS) fields[name] = form[name];
   for (const name of FLAGS) fields[name] = form[name];
-  fields.birthday = form.birthday;
-  // "Year unknown" only means something with a date.
-  fields.birth_year_unknown = form.birthday !== "" && form.birth_year_unknown;
+  if (form.birth_date_unknown) {
+    const year = form.birthday.trim();
+    const hasYear = isValidBirthYear(year);
+    fields.birthday = hasYear ? `${year}-01-01` : "";
+    fields.birth_year_unknown = false;
+    fields.birth_date_unknown = hasYear;
+  } else {
+    fields.birthday = form.birthday;
+    // "Year unknown" only means something with a date.
+    fields.birth_year_unknown = form.birthday !== "" && form.birth_year_unknown;
+    fields.birth_date_unknown = false;
+  }
   fields.address = form.address;
   fields.school = form.school;
   fields.household_id = householdId;
@@ -139,6 +153,7 @@ async function saveForm(store: Store, person: Person): Promise<void> {
   const form = store.drafts.get<PersonForm>(key);
   const base = store.drafts.base<PersonForm>(key);
   if (!form || !base || form.saving || !form.name.trim()) return;
+  if (form.birth_date_unknown && form.birthday.trim() !== "" && !isValidBirthYear(form.birthday)) return;
   store.drafts.patch<PersonForm>(key, { saving: true });
   try {
     let householdId: string | null = form.household_id || null;
@@ -214,10 +229,18 @@ export function personEditView(store: Store, id: string): View {
   const path = href.editPerson(id);
   const form = store.drafts.open<PersonForm>(key, path, () => initialForm(person, snapshot));
   const nameMissing = !form.name.trim();
+  const yearInvalid = form.birth_date_unknown && form.birthday.trim() !== "" && !isValidBirthYear(form.birthday);
   const draft = bindDraft(store, key);
-  // The name's own check comes before the server's errors.
-  const b: Binding = { ...draft, error: (name) => (name === "name" && nameMissing ? "Enter a name." : draft.error(name)) };
-  const disabled = nameMissing || form.saving || store.busy;
+  // The form's own checks come before the server's errors.
+  const b: Binding = {
+    ...draft,
+    error: (name) => {
+      if (name === "name" && nameMissing) return "Enter a name.";
+      if (name === "birthday" && yearInvalid) return BIRTH_YEAR_ERROR;
+      return draft.error(name);
+    },
+  };
+  const disabled = nameMissing || yearInvalid || form.saving || store.busy;
 
   return {
     title: "Edit person",
@@ -238,7 +261,7 @@ export function personEditView(store: Store, id: string): View {
         ${textField(b, "email", "Email", { type: "email", autocomplete: "email", maxlength: 500 })}
         ${textField(b, "email2", "Email 2", { type: "email", maxlength: 500 })}`,
       )}
-      ${section("Dates", dateField(b, "birthday", "Birthday", "birth_year_unknown"))}
+      ${section("Dates", dateField(b, "birthday", "Birthday", "birth_year_unknown", "birth_date_unknown"))}
       ${section(
         "Flags",
         html`${toggleField(b, "favorite", "Favorite")} ${toggleField(b, "close_friend", "Close friend")}`,

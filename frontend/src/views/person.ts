@@ -173,7 +173,7 @@ export function personView(store: Store, id: string, sheet: "log" | null): View 
         ${occupation ? html`<div class="muted" style="font-size:12.5px">${occupation}</div>` : nothing}
         ${how ? html`<div class="muted" style="font-size:12.5px">${how}</div>` : nothing}
         ${person.birthday
-          ? html`<div class="muted" style="font-size:12.5px">${birthLine(person.birthday, person.birth_year_unknown, person.age)}</div>`
+          ? html`<div class="muted" style="font-size:12.5px">${birthLine(person.birthday, person.birth_year_unknown, person.age, Boolean(person.birth_date_unknown))}</div>`
           : nothing}
         ${texts ? html`<div class="muted" style="font-size:12px">${texts}</div>` : nothing}
         ${person.close_friend

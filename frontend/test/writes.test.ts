@@ -150,6 +150,17 @@ describe("store writes", () => {
     });
   });
 
+  it("add person sends birth_date_unknown for a year-only birthday", async () => {
+    const { store, conn } = await readyStore({ "hearth_crm/create": () => ({ id: "p9" }) });
+    await store.addPerson({
+      name: "Pip Vale", phone: null, email: null, how_i_know_them: null,
+      birthday: "2020-01-01", birth_year_unknown: false, birth_date_unknown: true,
+    });
+    expect(conn.sent.at(-1)!.fields).toEqual({
+      name: "Pip Vale", birthday: "2020-01-01", birth_date_unknown: true,
+    });
+  });
+
   it("a just-added person is arriving until a snapshot fetched after the save", async () => {
     let people = sampleSnapshot().people;
     const fetch = deferred<Snapshot>();
@@ -362,6 +373,34 @@ describe("write screens", () => {
     el.route = { prefix: "/hearth", path: "/add" };
     await settle(el);
     expect(root(el).querySelector<HTMLInputElement>("#add-name")!.value).toBe("");
+  });
+
+  it("add person supports entering a year-only birthday", async () => {
+    const { el, conn } = await mount("/add", { "hearth_crm/create": (msg) => ({ id: "p9", ...msg.fields }) });
+    type(el, "#add-name", "Pip Vale");
+    const hasBirthday = root(el).querySelector<HTMLInputElement>('#content input[type="checkbox"]')!;
+    hasBirthday.checked = true;
+    hasBirthday.dispatchEvent(new Event("change"));
+    await settle(el);
+
+    const yearOnly = root(el).querySelector<HTMLInputElement>("#add-birth-date-unknown")!;
+    yearOnly.checked = true;
+    yearOnly.dispatchEvent(new Event("change"));
+    await settle(el);
+    expect(root(el).querySelector<HTMLInputElement>("#add-birthday")!.type).toBe("number");
+    expect(root(el).querySelector("#add-birth-year-unknown")).toBeNull();
+    expect(button(el, "Save")!.disabled).toBe(true);
+
+    type(el, "#add-birthday", "2020");
+    await settle(el);
+    expect(button(el, "Save")!.disabled).toBe(false);
+    button(el, "Save")!.click();
+    await settle(el);
+
+    expect(conn.sent.find((m) => m.type === "hearth_crm/create")).toEqual({
+      type: "hearth_crm/create", kind: "person",
+      fields: { name: "Pip Vale", birthday: "2020-01-01", birth_date_unknown: true },
+    });
   });
 
   it("settings saves the me person", async () => {

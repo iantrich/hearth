@@ -249,6 +249,10 @@ def _reference_problems(
     for p in data.people:
         if p.household_id is not None and p.household_id not in households:
             problems.append(f"person {p.id!r} references missing household {p.household_id!r}")
+        if p.birth_year_unknown and p.birth_date_unknown:
+            problems.append(
+                f"person {p.id!r} cannot have both birth_year_unknown and birth_date_unknown"
+            )
     for group_id, person_id in data.group_members:
         if group_id not in groups:
             problems.append(f"group member [{group_id!r}, {person_id!r}] references missing group")

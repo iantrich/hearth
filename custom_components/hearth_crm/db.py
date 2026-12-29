@@ -108,6 +108,7 @@ CREATE TABLE IF NOT EXISTS person (
     occupation TEXT, employer TEXT, how_i_know_them TEXT, notes TEXT,
     birthday TEXT,
     birth_year_unknown INTEGER NOT NULL DEFAULT 0,
+    birth_date_unknown INTEGER NOT NULL DEFAULT 0,
     favorite INTEGER NOT NULL DEFAULT 0,
     close_friend INTEGER NOT NULL DEFAULT 0,
     website TEXT, linkedin TEXT, facebook TEXT, instagram TEXT,
@@ -264,6 +265,7 @@ def open_database(path: Path) -> sqlite3.Connection:
                 f" only understands up to version {SCHEMA_VERSION}. Update Hearth."
             )
         conn.executescript(_SCHEMA)
+        _migrate(conn)
         conn.execute(
             "INSERT OR IGNORE INTO meta (key, value) VALUES ('schema_version', ?)",
             (str(SCHEMA_VERSION),),
@@ -272,6 +274,15 @@ def open_database(path: Path) -> sqlite3.Connection:
         conn.close()
         raise
     return conn
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add additive columns to databases created by an older Hearth."""
+    person_cols = {row[1] for row in conn.execute("PRAGMA table_info(person)")}
+    if "birth_date_unknown" not in person_cols:
+        conn.execute(
+            "ALTER TABLE person ADD COLUMN birth_date_unknown INTEGER NOT NULL DEFAULT 0"
+        )
 
 
 @dataclass

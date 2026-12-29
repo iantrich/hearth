@@ -47,7 +47,10 @@ async def crm(hass, add_crm):
         ids = {}
         ids["phil"] = create("person", {"name": "Phil Parent", "how_i_know_them": "College roommate",
                                         "relationship_summary": "Dependable"})
-        ids["josie"] = create("person", {"name": "Josie Parent", "birthday": "2015-01-01"})
+        ids["josie"] = create(
+            "person",
+            {"name": "Josie Parent", "birthday": (today + timedelta(days=180)).replace(year=2016).isoformat()},
+        )
         ids["ada"] = create("person", {"name": "Ada Friend", "close_friend": True})
         ids["dee"] = create("person", {"name": "Dee Quiet", "close_friend": True})
         ids["bo"] = create("person", {"name": "Bo Near",

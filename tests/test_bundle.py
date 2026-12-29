@@ -214,6 +214,22 @@ def test_read_bad_row_is_a_problem(tmp_path, data):
         read_bundle(raw_bundle(tmp_path / "b.zip", doc, good_members()))
 
 
+def test_read_rejects_both_birth_year_and_date_unknown(tmp_path, data):
+    doc = good_doc(data)
+    doc["people"][0]["birth_year_unknown"] = True
+    doc["people"][0]["birth_date_unknown"] = True
+    with pytest.raises(BundleError, match="birth_date_unknown"):
+        read_bundle(raw_bundle(tmp_path / "b.zip", doc, good_members()))
+
+
+def test_read_bundle_without_birth_date_unknown_defaults_false(tmp_path, data):
+    doc = good_doc(data)
+    for row in doc["people"]:
+        row.pop("birth_date_unknown", None)
+    loaded = read_bundle(raw_bundle(tmp_path / "b.zip", doc, good_members()))
+    assert all(p.birth_date_unknown is False for p in loaded.data.people)
+
+
 def test_failed_write_leaves_no_file(tmp_path, data):
     p = tmp_path / "out.zip"
 
